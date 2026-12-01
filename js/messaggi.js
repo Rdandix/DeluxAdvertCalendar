@@ -1,0 +1,27 @@
+/* I 24 messaggi personali del calendario. */
+window.messaggiAvvento = [
+  "TI AMO.",
+  "Per me sei sempre bellissima (e, odio ammetterlo, sei te la più bella della coppia).",
+  "Anche se ho sonno e resisto poco, amo passare il tempo con te.",
+  "Apprezzo ogni tuo gesto, anche se non lo dimostro molto.",
+  "Mi piace tantissimo darti fastidio, sai? Dimostro affetto così io.",
+  "Oggi abbiamo fatto un altro mese… anche se distanti e mi manchi <3",
+  "Sei così tanto un buco nero che hai inglobato anche il mio cuore.",
+  "In questo giorno si fa l'albero, vuoi appendere delle \"palle\"?",
+  "Mi piace quando ti arrabbi e ti giri, così ho la scusa di abbracciarti.",
+  "Siccome non prevedo il futuro, scusa se in questi giorni ti ho dato fastidio.",
+  "La foto che preferisco è quella del 14 agosto su IG, mi piaci tantissimo.",
+  "Siamo a metà strada, WOW! Ti amerei anche se ti trasformassi in un ragno (forse).",
+  "Adoro quando fai la nerd, così posso darti fastidio facendoti il verso.",
+  "Ma sei truccata o struccata? Vabbè, sei comunque bellissima.",
+  "Oddio, oggi non so che scrivere perché domani c'è il film. Grazie delle pazzie che mi assecondi.",
+  "Il gesto che apprezzo molto è averti accanto, anche durante i film, anche se dormirai un po’…",
+  "Oggi ti amo 3000 (8, siccome ieri era il giorno Marvel, no?) e non è un numero basso, significa tanto come numero, pure più di 20.000.",
+  "Mi piace quando parliamo del più e del meno.",
+  "Grazie per aver creduto in me.",
+  "Ricorda che la bilancia non misura la persona che sei, io sono innamorato anche di questo di te.",
+  "Siccome al 31 non ci arriverà il calendario, scrivo al 21: faremo il nostro primo vero anno da fidanzati tra un po', WOW, chi se lo aspettava?",
+  "Non saprei immaginare la mia vita futura o quest'anno senza di te. Grazie davvero di esserci stata sempre.",
+  "Grazie del vuoto che hai riempito.",
+  "Ehehe, ti devo dire una cosa seria per cui mi dispiace un botto, ma la devo dire: la nostra storia termina questo giorno. No, non nel senso che ti lascio io, ma perché è finito il calendario… TI AMOOOO <3"
+];
