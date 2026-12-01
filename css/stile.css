@@ -1,0 +1,2704 @@
+/* =========================================================
+   CALENDARIO DELL'AVVENTO — stile principale
+   Tutte le decorazioni sono realizzate in CSS, senza librerie.
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+  --cream: #f7e9cf;
+  --muted: #d3c3a9;
+  --gold: #d9b879;
+  --gold-light: #f4dba8;
+  --wine: #6f2938;
+  --wine-dark: #431e2a;
+  --pine: #1e4039;
+  --pine-light: #315b4c;
+  --wood: #69402f;
+  --wall: #253b36;
+  --shadow: rgba(8, 17, 16, .42);
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #101f20; }
+body {
+  margin: 0; min-height: 100vh; color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(68,100,86,.42), transparent 55%),
+    linear-gradient(145deg, #102223, #172b2a 50%, #101c20);
+  overflow-x: hidden;
+}
+button { font: inherit; }
+.page-shell { width: min(1500px, 100%); margin: 0 auto; padding: 22px clamp(14px, 3vw, 42px) 18px; position: relative; z-index: 1; }
+.topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 auto 17px; max-width:1300px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(217,184,121,.55); border-radius:50%; color:var(--gold-light); font-size:22px; box-shadow:0 0 24px rgba(217,184,121,.12); }
+.eyebrow { margin:0 0 5px; font:600 9px/1.2 Arial,sans-serif; letter-spacing:.24em; color:#d5b987; }
+h1 { margin:0; font-size:clamp(23px,3vw,32px); font-weight:400; letter-spacing:.015em; }
+.top-note { color:#d9c9ad; font:11px Arial,sans-serif; letter-spacing:.08em; display:flex; align-items:center; gap:9px; }
+.live-dot { width:7px; height:7px; border-radius:50%; background:#d5b77c; box-shadow:0 0 12px #e6c88b; }
+
+.scene {
+  position:relative; isolation:isolate; overflow:hidden; min-height:690px;
+  border:1px solid rgba(229,199,144,.34); border-radius:19px;
+  background:linear-gradient(180deg,#172e30 0%,#263d37 55%,#553c31 100%);
+  box-shadow:0 28px 75px rgba(0,0,0,.35), inset 0 0 0 5px rgba(245,222,178,.035);
+}
+.room-wall {
+  position:absolute; inset:0 0 105px; z-index:-1;
+  background:
+    radial-gradient(ellipse at 50% 60%,rgba(232,174,99,.13),transparent 58%),
+    repeating-linear-gradient(0deg,transparent 0 75px,rgba(8,19,17,.10) 76px 78px),
+    linear-gradient(90deg,rgba(8,20,19,.25),transparent 22%,transparent 78%,rgba(8,20,19,.3)),
+    linear-gradient(180deg,#203b38,#2d453c 62%,#51392e);
+}
+.night-sky { position:absolute; inset:0 0 auto; height:230px; overflow:hidden; z-index:-2; background:linear-gradient(180deg,#10242d,#1b3737); opacity:.95; }
+.moon { position:absolute; right:14%; top:28px; width:48px; height:48px; border-radius:50%; background:#f1dfb6; box-shadow:0 0 32px rgba(246,222,174,.3); }
+.star { position:absolute; color:#f5e1b4; }
+.star-a { right:27%; top:35px; font-size:17px; }.star-b { right:8%; top:105px; font-size:27px; }
+.hill { position:absolute; bottom:-60px; width:75%; height:130px; border-radius:50% 50% 0 0; }
+.hill-back { left:-8%; background:#24433f; transform:rotate(-7deg); }.hill-front { right:-15%; bottom:-78px; background:#1b3534; transform:rotate(8deg); }
+.window { position:absolute; z-index:-1; right:7%; top:35px; width:clamp(210px,25vw,340px); height:210px; border:10px solid #684b38; border-radius:7px; background:linear-gradient(#142e38,#31504a); box-shadow:0 0 0 2px #b18b5d,0 12px 25px rgba(0,0,0,.28),inset 0 0 20px #0b1c21; overflow:hidden; }
+.window:before { content:""; position:absolute; inset:5px; border:2px solid rgba(224,195,143,.55); pointer-events:none; }
+.window-cross { position:absolute; background:#79563d; box-shadow:0 0 0 1px rgba(225,189,129,.45); z-index:3; }
+.window-cross.vertical { top:0; bottom:0; left:50%; width:7px; transform:translateX(-50%); }
+.window-cross.horizontal { left:0; right:0; top:50%; height:7px; transform:translateY(-50%); }
+.window-snow { position:absolute; inset:0; opacity:.8; background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#e9f4ed 1px,transparent 1.5px); background-size:43px 39px,67px 57px; animation:snow-drift 9s linear infinite; }
+.window-mountains { position:absolute; left:-10%; right:-10%; bottom:0; height:70px; background:linear-gradient(145deg,transparent 30%,#dfe8df 31% 33%,#49645b 34% 55%,transparent 56%),linear-gradient(35deg,transparent 32%,#edf0e6 33% 35%,#37564d 36% 60%,transparent 61%); }
+.window-sill { position:absolute; bottom:-2px; left:-5px; right:-5px; height:10px; background:#8a6546; }
+.garland { position:absolute; top:0; left:8%; width:48%; height:62px; border-top:3px solid #42644b; border-radius:0 0 50% 50%; transform:rotate(2deg); }
+.garland:before,.garland:after { content:""; position:absolute; top:0; width:7px; height:7px; border-radius:50%; background:#e9bd73; box-shadow:0 0 12px #f4ce85; }
+.garland:before { left:24%; }.garland:after { left:72%; }
+.garland i { position:absolute; top:15px; width:7px; height:11px; background:#b13e45; border-radius:50% 50% 45% 45%; box-shadow:0 0 9px rgba(220,95,79,.45); }
+.garland i:nth-child(1){left:8%;top:7px}.garland i:nth-child(2){left:23%;top:20px}.garland i:nth-child(3){left:38%;top:27px}.garland i:nth-child(4){left:53%;top:28px}.garland i:nth-child(5){left:68%;top:22px}.garland i:nth-child(6){left:83%;top:12px}.garland i:nth-child(7){left:96%;top:4px}
+
+.room-content { position:relative; z-index:2; min-height:585px; padding:32px clamp(18px,4vw,58px) 28px; }
+.room-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; position:relative; z-index:4; }
+.room-heading h2 { margin:0; font-size:clamp(25px,3.2vw,40px); line-height:1.12; font-weight:400; text-shadow:0 3px 15px rgba(0,0,0,.25); }
+.room-heading h2 em { color:#e7c894; font-weight:400; }
+.progress-card { min-width:155px; padding:12px 15px; border:1px solid rgba(232,202,151,.22); border-radius:12px; background:rgba(15,35,32,.48); backdrop-filter:blur(8px); text-align:right; }
+.progress-number { display:block; font-size:22px; color:#f3d9a8; }.progress-label { display:block; margin-top:2px; font:10px Arial,sans-serif; color:#d3c5a9; letter-spacing:.05em; }
+.progress-track { height:3px; margin-top:10px; background:rgba(255,255,255,.13); border-radius:4px; overflow:hidden; }.progress-track span { display:block; width:0; height:100%; background:#d8b878; transition:width .5s ease; }
+
+.calendar-area { position:relative; width:min(940px,78%); margin:30px auto 0; z-index:3; }
+.calendar-topline { display:flex; justify-content:space-between; padding:0 4px 10px; border-bottom:1px solid rgba(224,193,137,.25); color:#e4c995; font:9px Arial,sans-serif; letter-spacing:.23em; }
+.tiny-spark { letter-spacing:.35em; color:#e7c58c; }
+.gift-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(10px,1.35vw,18px); padding:17px 4px 4px; }
+/* Vista dall'alto: pacchi di misure diverse in base alla lunghezza del messaggio. */
+.gift-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(43px,4.7vw,62px);gap:clamp(7px,.9vw,12px);padding:18px 4px 5px;align-items:stretch}
+.gift{--gift-a:#9b4850;--gift-b:#612d3a;--gift-ribbon:#e8c987;position:relative;display:block;min-width:0;min-height:0;padding:0;grid-column:span 2;grid-row:span 2;border:0;border-radius:7px;cursor:pointer;color:#fff0d4;isolation:isolate;overflow:visible;background:linear-gradient(145deg,var(--gift-a),var(--gift-b));box-shadow:inset 0 2px 3px rgba(255,255,255,.2),inset 0 -7px 12px rgba(0,0,0,.2),0 8px 13px rgba(0,0,0,.28);transition:filter .25s ease,box-shadow .25s ease;-webkit-tap-highlight-color:transparent}
+.gift:nth-child(6n+2){--gift-a:#477e69;--gift-b:#244b40;--gift-ribbon:#e6c982}.gift:nth-child(6n+3){--gift-a:#c49a5b;--gift-b:#81552f;--gift-ribbon:#f3dfb2}.gift:nth-child(6n+4){--gift-a:#536d91;--gift-b:#293e60;--gift-ribbon:#e9d7b4}.gift:nth-child(6n+5){--gift-a:#a85c72;--gift-b:#693347;--gift-ribbon:#f0d7b1}.gift:nth-child(6n){--gift-a:#8a754f;--gift-b:#4d4835;--gift-ribbon:#f2d89a}
+.gift.size-short{grid-column:span 2;grid-row:span 2}.gift.size-medium{grid-column:span 3;grid-row:span 2}.gift.size-long{grid-column:span 3;grid-row:span 3}.gift.size-extra{grid-column:span 4;grid-row:span 3}
+.gift::before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,239,205,.27);border-radius:4px;z-index:1;pointer-events:none}
+.gift .box-ribbon-v,.gift .box-ribbon-h{position:absolute;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.08),var(--gift-ribbon),rgba(255,255,255,.35),var(--gift-ribbon))}.gift .box-ribbon-v{top:0;bottom:0;left:45%;width:10%}.gift .box-ribbon-h{left:0;right:0;top:44%;height:12%}
+.gift .pattern{position:absolute;inset:0;z-index:0;opacity:.2;border-radius:inherit;pointer-events:none;background-image:radial-gradient(circle,rgba(255,244,218,.8) 1px,transparent 1.8px);background-size:17px 17px}.gift:nth-child(3n) .pattern{background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,245,220,.45) 8px 10px)}.gift:nth-child(4n) .pattern{background-image:radial-gradient(circle at 5px 5px,rgba(255,245,220,.6) 1.2px,transparent 1.8px);background-size:13px 13px}
+.gift .number{position:absolute;z-index:3;top:7px;right:9px;font:700 12px Arial,sans-serif;color:rgba(255,244,220,.9);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.gift .gift-message{position:absolute;z-index:2;inset:10% 8%;display:flex;align-items:center;justify-content:center;padding:7px;overflow:auto;scrollbar-width:thin;color:#fff1d2;text-align:center;font:clamp(10px,.92vw,14px)/1.25 Georgia,"Times New Roman",serif;text-shadow:0 1px 2px rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .28s ease .18s,visibility .28s ease .18s}
+.gift.size-long .gift-message,.gift.size-extra .gift-message{font-size:clamp(9px,.82vw,12px)}
+.gift .gift-lid{position:absolute;z-index:5;inset:-3px -2px auto;height:34%;border-radius:7px 7px 4px 4px;background:linear-gradient(145deg,var(--gift-a),var(--gift-b));box-shadow:0 4px 7px rgba(0,0,0,.32),inset 0 2px 3px rgba(255,255,255,.2);transform-origin:75% 50%;transition:transform .75s cubic-bezier(.2,.72,.25,1),opacity .7s ease}
+.gift .gift-lid::after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,239,205,.3);border-radius:4px}.gift .lid-ribbon{position:absolute;top:0;bottom:0;left:45%;width:10%;background:linear-gradient(90deg,rgba(0,0,0,.08),var(--gift-ribbon),rgba(255,255,255,.35),var(--gift-ribbon))}
+.gift .lid-bow{position:absolute;left:50%;top:50%;width:26px;height:15px;transform:translate(-50%,-50%)}.gift .lid-bow::before,.gift .lid-bow::after{content:"";position:absolute;top:1px;width:12px;height:10px;border:3px solid var(--gift-ribbon);border-radius:90% 15% 90% 15%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}.gift .lid-bow::before{left:0;transform:rotate(25deg)}.gift .lid-bow::after{right:0;transform:scaleX(-1) rotate(25deg)}
+.gift:hover,.gift:focus-visible{filter:brightness(1.13);box-shadow:0 13px 20px rgba(0,0,0,.36);outline:2px solid rgba(244,219,168,.8);outline-offset:3px}.gift:focus-visible{z-index:8}.gift.opened{cursor:default;box-shadow:inset 0 3px 12px rgba(0,0,0,.3),0 5px 10px rgba(0,0,0,.2)}.gift.opened .gift-lid{transform:translate(78%,-32%) rotate(24deg);opacity:0;pointer-events:none}.gift.opened .gift-message{opacity:1;visibility:visible}.gift.opened .box-ribbon-v,.gift.opened .box-ribbon-h{opacity:.15}.gift.opening{animation:gift-open .3s ease-out}@keyframes gift-open{0%{filter:brightness(1)}50%{filter:brightness(1.25)}100%{filter:brightness(1)}}
+.decor { position:absolute; z-index:2; pointer-events:none; }
+.decor-left { left:3%; bottom:24px; width:155px; height:300px; }
+.tree { position:absolute; bottom:27px; left:15px; width:125px; height:220px; }
+.tree-layer { position:absolute; left:50%; transform:translateX(-50%); width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent; filter:drop-shadow(0 6px 5px rgba(0,0,0,.22)); }
+.layer-one { top:0;border-bottom:85px solid #2e5945; }.layer-two { top:52px;border-left-width:72px;border-right-width:72px;border-bottom:100px solid #244c3c; }.layer-three { top:112px;border-left-width:82px;border-right-width:82px;border-bottom:95px solid #1d4035; }
+.tree-trunk { position:absolute; bottom:0; left:54px; width:18px;height:40px;background:#69442e; }
+.tree-star { position:absolute; left:70px; top:8px; z-index:2; color:#f0d18f; font-size:23px; text-shadow:0 0 12px #e9c47e; }
+.ornament { position:absolute; width:10px;height:10px;border-radius:50%;background:#c64f50;box-shadow:0 0 9px rgba(255,192,132,.35);z-index:2; }.o1{left:34px;top:76px}.o2{left:89px;top:105px;background:#e0bd78}.o3{left:50px;top:151px;background:#b34c47}.o4{left:105px;top:173px;background:#e0bd78}.o5{left:19px;top:182px;background:#e0bd78}
+.tree-gifts { position:absolute; bottom:7px; left:7px; display:flex; gap:5px; align-items:end; }.tree-gifts i { width:31px;height:25px;background:#8b3844;border-bottom:4px solid #612b35;box-shadow:0 4px 6px #15251e; }.tree-gifts i:nth-child(2){height:34px;background:#b68a4e}.tree-gifts i:nth-child(3){height:21px;background:#315b4b}
+.decor-right { right:2.5%; bottom:25px; width:185px; height:255px; }
+.shelf { position:absolute; top:12px; right:5px; width:155px; height:9px; background:#775039; box-shadow:0 5px 8px rgba(0,0,0,.25); }
+.candle { position:absolute; top:-14px; width:13px;height:29px;background:#e5d3aa;border-radius:3px;box-shadow:inset -3px 0 rgba(0,0,0,.1); }.candle-one{right:105px}.candle-two{right:77px;top:-7px;height:22px}
+.candle i { position:absolute; left:4px;top:-10px;width:6px;height:11px;background:#ffc66f;border-radius:50% 50% 45% 45%;box-shadow:0 0 15px 5px rgba(255,183,91,.38);animation:candle-flame 1.6s ease-in-out infinite alternate; }
+.mug { position:absolute; right:12px;top:-2px;width:35px;height:28px;border-radius:4px 4px 12px 12px;background:linear-gradient(90deg,#e7d4b4,#b79b77);color:#8e3441;text-align:center;padding-top:5px;box-shadow:0 5px 8px rgba(0,0,0,.2); }.mug i{position:absolute;right:-10px;top:5px;width:13px;height:14px;border:3px solid #cbb28e;border-left:0;border-radius:0 10px 10px 0}
+.fireplace { position:absolute; right:12px;bottom:0;width:150px;height:160px;background:linear-gradient(90deg,#694635,#8a5a40 50%,#5a392e);border:8px solid #79513b;box-shadow:inset 0 0 0 2px rgba(238,197,135,.2),0 10px 18px rgba(0,0,0,.25); }
+.mantel { position:absolute;top:-13px;left:-15px;right:-15px;height:13px;background:#a1764e;border-radius:2px;box-shadow:0 4px 6px rgba(0,0,0,.25); }
+.firebox { position:absolute;left:15px;right:15px;top:24px;bottom:14px;background:radial-gradient(ellipse at 50% 90%,#ffb44d,#9a4229 42%,#281e1b 72%);overflow:hidden;border-radius:3px 3px 0 0; }
+.flame { position:absolute;bottom:5px;width:24px;height:54px;border-radius:60% 40% 50% 50%;background:linear-gradient(#ffe69a,#ff9b37 50%,#e34f2c);filter:blur(.5px);transform-origin:bottom;animation:fire-dance .8s ease-in-out infinite alternate; }.flame-a{left:28px}.flame-b{left:51px;height:70px;animation-delay:-.3s}.flame-c{left:70px;height:48px;animation-delay:-.55s}
+.hearth { position:absolute;bottom:-13px;left:-13px;right:-13px;height:13px;background:#9a6d4c; }
+.floor { position:absolute; z-index:0; bottom:0;left:0;right:0;height:112px;background:repeating-linear-gradient(90deg,rgba(40,20,14,.18) 0 2px,transparent 2px 145px),linear-gradient(180deg,#765039,#422d26);border-top:5px solid #9a6d4a;box-shadow:inset 0 12px 18px rgba(0,0,0,.2); }
+.rug { position:absolute;z-index:1;bottom:17px;left:28%;width:44%;height:65px;border-radius:50%;background:radial-gradient(ellipse,#88424a 0 54%,#b58a57 55% 57%,#6c3940 59% 68%,transparent 69%);opacity:.62; }
+.room-glow { position:absolute;z-index:0;inset:auto 0 75px;height:250px;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(255,174,91,.13),transparent 65%); }
+.footer { display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:12px auto 0;padding:0 4px;color:#c8b99e;font:11px Arial,sans-serif;letter-spacing:.06em; }
+.reset-button { border:0;background:transparent;color:#c8b99e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:11px Arial,sans-serif; }
+
+.snow-layer { position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden; }
+.snowflake { position:absolute;top:-15px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 0 5px rgba(255,255,255,.45);animation:fall linear infinite; }
+@keyframes fall { to { transform:translate3d(var(--drift),110vh,0); } }
+@keyframes snow-drift { from{background-position:0 0,20px 10px}to{background-position:43px 100px,87px 130px} }
+@keyframes fire-dance { from{transform:scaleX(.88) scaleY(.92) rotate(-4deg)}to{transform:scaleX(1.1) scaleY(1.06) rotate(5deg)} }
+@keyframes candle-flame { from{transform:scale(.88) rotate(-4deg)}to{transform:scale(1.12) rotate(4deg)} }
+@keyframes gift-pop { 0%{transform:translateY(0) scale(1)}45%{transform:translateY(-15px) scale(1.08) rotate(-3deg)}100%{transform:translateY(0) scale(1)} }
+
+@media (max-width:1050px) {
+  .scene{min-height:650px}.calendar-area{width:min(700px,72%)}.decor-left{left:1%;transform:scale(.83);transform-origin:bottom left}.decor-right{right:0;transform:scale(.83);transform-origin:bottom right}
+}
+@media (max-width:760px) {
+  .page-shell{padding:12px 10px 12px}.topbar{margin-bottom:10px}.brand-mark{width:34px;height:34px}.top-note{font-size:9px}
+  .scene{min-height:690px;border-radius:14px}.room-content{padding:23px 15px 24px;min-height:590px}
+  .window{right:4%;top:16px;width:180px;height:145px;border-width:7px;opacity:.72}.moon{right:20%;top:24px;width:29px;height:29px}
+  .room-heading{align-items:flex-start;gap:8px}.room-heading h2{font-size:clamp(22px,5.6vw,31px)}.progress-card{min-width:102px;padding:9px 10px}.progress-number{font-size:18px}.progress-label{font-size:8px}
+  .calendar-area{width:100%;margin:31px auto 0}.gift-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding-top:14px}
+  .gift{aspect-ratio:1.25/1}.gift:nth-child(7n + 4){--gift-scale:1.025}.gift:nth-child(7n + 2){--gift-scale:.97}.gift .number{font-size:22px}.gift .bow{transform:translateX(-50%) scale(.8)}
+  .decor-left{left:-10px;bottom:12px;transform:scale(.58);transform-origin:bottom left;opacity:.9}.decor-right{right:-9px;bottom:13px;transform:scale(.58);transform-origin:bottom right;opacity:.95}
+  .hint{font-size:9px;margin-top:12px}.floor{height:82px}.rug{bottom:9px;height:43px}.footer{margin-top:9px;font-size:10px}
+}
+@media (max-width:390px) {
+  .top-note{max-width:105px;line-height:1.4}.room-heading h2{font-size:21px}.progress-card{min-width:91px}
+  .gift-grid{gap:8px}.gift .number{font-size:19px}.scene{min-height:660px}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+/* Griglia adattiva: i pacchi lunghi hanno più superficie anche su tablet e telefono. */
+@media(max-width:1050px){.gift-grid{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:clamp(43px,5.5vw,58px)}}
+@media(max-width:760px){.gift-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(52px,13vw,72px);gap:8px;padding-top:14px}.gift.size-short,.gift.size-medium{grid-column:span 2;grid-row:span 2}.gift.size-long{grid-column:span 2;grid-row:span 3}.gift.size-extra{grid-column:span 4;grid-row:span 3}.gift .gift-message{font-size:clamp(9px,2.25vw,12px);inset:8% 6%;padding:4px}.gift.size-long .gift-message,.gift.size-extra .gift-message{font-size:clamp(8px,1.95vw,11px)}}
+@media(max-width:390px){.gift-grid{gap:6px;grid-auto-rows:clamp(48px,12.5vw,62px)}.gift .number{font-size:10px}.gift .gift-message{font-size:9px}.gift.size-long .gift-message,.gift.size-extra .gift-message{font-size:8px}}
+
+
+/* PACCHI RIVISTI: confezioni vivaci, texture differenti e disposizione ad incastro. */
+.gift-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(48px,4.7vw,64px);grid-auto-flow:dense;gap:clamp(9px,1vw,14px);align-items:stretch;padding:18px 5px 8px}
+.gift{--gift-a:#d56b50;--gift-b:#70333a;--gift-ribbon:#f4d39a;position:relative;display:block;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,230,184,.7);border-radius:9px;overflow:visible;isolation:isolate;cursor:pointer;color:#fff4dc;background:linear-gradient(145deg,rgba(255,255,255,.28),transparent 30% 65%,rgba(0,0,0,.24)),linear-gradient(135deg,var(--gift-a),var(--gift-b));box-shadow:inset 0 2px 4px rgba(255,255,255,.32),inset 0 -8px 13px rgba(0,0,0,.22),0 9px 15px rgba(0,0,0,.34),0 0 0 1px rgba(36,20,16,.22);transition:filter .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.gift::before{content:"";position:absolute;inset:5px;z-index:1;border:1px solid rgba(255,240,207,.5);border-radius:5px;box-shadow:inset 0 0 12px rgba(255,255,255,.1);pointer-events:none}
+.gift.size-short{grid-column:span 2;grid-row:span 2}.gift.size-medium{grid-column:span 3;grid-row:span 2}.gift.size-long{grid-column:span 3;grid-row:span 3}.gift.size-extra{grid-column:span 4;grid-row:span 4}
+.gift .pattern{position:absolute;z-index:0;inset:0;border-radius:inherit;opacity:.3;pointer-events:none;background-size:24px 24px}
+.gift.texture-damasco .pattern{background-image:radial-gradient(ellipse at 50% 50%,transparent 0 25%,rgba(255,244,215,.8) 27% 30%,transparent 32%),radial-gradient(ellipse at 0 0,rgba(255,244,215,.55) 0 2px,transparent 3px);background-size:34px 34px}
+.gift.texture-stelle .pattern{background-image:radial-gradient(circle,rgba(255,246,220,.95) 1px,transparent 2px),radial-gradient(circle,rgba(255,225,164,.8) 2px,transparent 3px);background-position:0 0,12px 12px;background-size:22px 22px,37px 37px}
+.gift.texture-righe .pattern{background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,245,222,.48) 9px 11px,transparent 12px 19px)}
+.gift.texture-pois .pattern{background-image:radial-gradient(circle,rgba(255,241,207,.85) 2px,transparent 3px);background-size:17px 17px}
+.gift.texture-rami .pattern{background-image:repeating-linear-gradient(135deg,transparent 0 13px,rgba(239,231,184,.4) 14px 15px,transparent 16px 27px),radial-gradient(circle,rgba(255,240,194,.8) 1px,transparent 2px);background-size:31px 31px,18px 18px}
+.gift.texture-losanghe .pattern{background-image:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,242,210,.48) 11px 12px,transparent 13px 22px),repeating-linear-gradient(-45deg,transparent 0 10px,rgba(255,242,210,.35) 11px 12px,transparent 13px 22px)}
+.gift.texture-neve .pattern{background-image:radial-gradient(circle at 5px 5px,rgba(255,255,255,.9) 1px,transparent 2px),radial-gradient(circle at 15px 15px,rgba(255,238,200,.8) 2px,transparent 3px);background-size:25px 25px}
+.gift.texture-tartan .pattern{background-image:repeating-linear-gradient(0deg,transparent 0 9px,rgba(255,229,174,.48) 10px 12px,transparent 13px 21px),repeating-linear-gradient(90deg,transparent 0 9px,rgba(30,25,20,.25) 10px 12px,transparent 13px 21px)}
+.gift .box-ribbon-v,.gift .box-ribbon-h,.gift .lid-ribbon-v,.gift .lid-ribbon-h{position:absolute;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.18),var(--gift-ribbon) 25%,#fff0c6 50%,var(--gift-ribbon) 76%,rgba(0,0,0,.16));box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.gift .box-ribbon-v{top:0;bottom:0;left:45%;width:10%}.gift .box-ribbon-h{left:0;right:0;top:44%;height:12%}
+.gift .number{position:absolute;z-index:4;top:8px;right:10px;color:#fff7e2;font:700 12px Arial,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.65);background:rgba(35,20,19,.3);padding:3px 5px;border-radius:4px}
+.gift .gift-message{position:absolute;z-index:3;inset:9% 8%;display:flex;align-items:center;justify-content:center;padding:clamp(6px,.8vw,12px);overflow:hidden;color:#fff9e9;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:clamp(11px,.95vw,15px);line-height:1.28;font-weight:600;text-shadow:0 2px 4px rgba(20,12,10,.78);overflow-wrap:anywhere;hyphens:auto;opacity:0;visibility:hidden;transition:opacity .3s ease .18s,visibility .3s ease .18s}
+.gift.size-short .gift-message{font-size:clamp(12px,1.05vw,16px)}.gift.size-long .gift-message{font-size:clamp(10px,.82vw,13px);line-height:1.23}.gift.size-extra .gift-message{font-size:clamp(10px,.78vw,12px);line-height:1.22}
+.gift .gift-lid{position:absolute;z-index:6;inset:-4px -3px auto;height:39%;border:1px solid rgba(255,239,201,.7);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 32% 65%,rgba(0,0,0,.2)),linear-gradient(135deg,var(--gift-a),var(--gift-b));box-shadow:0 7px 10px rgba(0,0,0,.42),inset 0 2px 4px rgba(255,255,255,.35),inset 0 -4px 8px rgba(0,0,0,.2);transform-origin:75% 55%;transition:transform .82s cubic-bezier(.18,.76,.25,1),opacity .78s ease}
+.gift .gift-lid::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,245,216,.45);border-radius:5px;pointer-events:none}
+.gift .lid-ribbon-v{top:0;bottom:0;left:45%;width:10%}.gift .lid-ribbon-h{left:0;right:0;top:43%;height:14%}
+.gift .lid-bow{position:absolute;left:50%;top:50%;width:34px;height:20px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.38))}
+.gift .lid-bow::before,.gift .lid-bow::after{content:"";position:absolute;top:2px;width:17px;height:12px;border:4px solid var(--gift-ribbon);background:linear-gradient(135deg,rgba(255,255,255,.38),transparent);border-radius:90% 15% 90% 15%}
+.gift .lid-bow::before{left:0;transform:rotate(25deg)}.gift .lid-bow::after{right:0;transform:scaleX(-1) rotate(25deg)}
+.gift:hover,.gift:focus-visible{filter:brightness(1.13) saturate(1.12);box-shadow:0 15px 22px rgba(0,0,0,.42);outline:2px solid rgba(255,224,164,.85);outline-offset:3px}.gift:focus-visible{z-index:8}
+.gift.opened{cursor:default;box-shadow:inset 0 5px 13px rgba(0,0,0,.34),0 6px 10px rgba(0,0,0,.24)}.gift.opened .gift-lid{transform:translate(78%,-42%) rotate(31deg);opacity:0;pointer-events:none}.gift.opened .gift-message{opacity:1;visibility:visible}.gift.opened .box-ribbon-v,.gift.opened .box-ribbon-h{opacity:.12}
+@media(max-width:1050px){.gift-grid{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:clamp(48px,6vw,62px)}}
+@media(max-width:760px){.gift-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(48px,12vw,66px);gap:8px}.gift.size-short,.gift.size-medium{grid-column:span 2;grid-row:span 2}.gift.size-long{grid-column:span 2;grid-row:span 3}.gift.size-extra{grid-column:span 4;grid-row:span 5}.gift .gift-message{inset:8% 6%;padding:5px;font-size:clamp(10px,2.7vw,13px);line-height:1.22}.gift.size-long .gift-message{font-size:clamp(9px,2.35vw,11px)}.gift.size-extra .gift-message{font-size:clamp(10px,2.5vw,12px);line-height:1.24}.gift .number{top:5px;right:6px;font-size:10px}.gift .lid-bow{transform:translate(-50%,-50%) scale(.82)}}
+@media(max-width:390px){.gift-grid{grid-auto-rows:clamp(45px,11.8vw,58px);gap:6px}.gift.size-extra{grid-row:span 5}.gift .gift-message{font-size:10px}.gift.size-long .gift-message{font-size:9px}.gift.size-extra .gift-message{font-size:9.5px}}
+
+
+/* =========================================================
+   REVISIONE PACCHI — texture ricche, colori vivi e messaggi beige
+   ========================================================= */
+.gift-grid {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:clamp(50px,4.9vw,66px);
+  grid-auto-flow:dense;
+  gap:clamp(9px,1vw,14px);
+  align-items:stretch;
+  padding:18px 5px 8px;
+}
+.gift {
+  --gift-a:#f07852; --gift-b:#9b3d39; --gift-ribbon:#ffe0a0;
+  position:relative;display:block;min-width:0;min-height:0;padding:0;
+  border:2px solid rgba(255,235,194,.72);border-radius:10px;overflow:visible;isolation:isolate;
+  cursor:pointer;color:#fff4dc;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.32),transparent 30% 65%,rgba(0,0,0,.24)),
+    linear-gradient(135deg,var(--gift-a),var(--gift-b));
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.35),inset 0 -9px 14px rgba(0,0,0,.22),0 10px 16px rgba(0,0,0,.35),0 0 0 1px rgba(34,20,16,.22);
+  transition:filter .25s ease,box-shadow .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.gift.size-short{grid-column:span 2;grid-row:span 2}
+.gift.size-medium{grid-column:span 3;grid-row:span 2}
+.gift.size-long{grid-column:span 3;grid-row:span 3}
+.gift.size-extra{grid-column:span 4;grid-row:span 4}
+.gift::before{content:"";position:absolute;inset:5px;z-index:1;border:1px solid rgba(255,246,220,.58);border-radius:5px;box-shadow:inset 0 0 13px rgba(255,255,255,.12);pointer-events:none}
+.gift::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:linear-gradient(110deg,transparent 0 35%,rgba(255,255,255,.38) 49%,transparent 62%);pointer-events:none}
+.gift .pattern{position:absolute;inset:0;z-index:0;border-radius:inherit;opacity:.34;pointer-events:none}
+.gift.texture-damasco .pattern{background-image:radial-gradient(ellipse at 50% 50%,transparent 0 24%,rgba(255,247,220,.9) 27% 30%,transparent 33%),radial-gradient(circle,rgba(255,247,220,.7) 1px,transparent 2px);background-size:32px 32px,15px 15px}
+.gift.texture-stelle .pattern{background-image:radial-gradient(circle,rgba(255,248,220,.95) 1px,transparent 2px),radial-gradient(circle,rgba(255,226,164,.9) 2px,transparent 3px);background-size:19px 19px,35px 35px;background-position:0 0,10px 10px}
+.gift.texture-righe .pattern{background-image:repeating-linear-gradient(45deg,transparent 0 7px,rgba(255,246,222,.62) 8px 10px,transparent 11px 18px)}
+.gift.texture-pois .pattern{background-image:radial-gradient(circle,rgba(255,247,221,.95) 2px,transparent 3px);background-size:16px 16px}
+.gift.texture-rami .pattern{background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(238,242,194,.5) 13px 15px,transparent 16px 27px),radial-gradient(circle,rgba(255,243,203,.8) 1px,transparent 2px);background-size:30px 30px,17px 17px}
+.gift.texture-losanghe .pattern{background-image:repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,245,219,.6) 10px 12px,transparent 13px 21px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(255,245,219,.4) 10px 12px,transparent 13px 21px)}
+.gift.texture-neve .pattern{background-image:radial-gradient(circle at 5px 5px,rgba(255,255,255,.95) 1px,transparent 2px),radial-gradient(circle at 15px 15px,rgba(255,237,197,.9) 2px,transparent 3px);background-size:25px 25px}
+.gift.texture-tartan .pattern{background-image:repeating-linear-gradient(0deg,transparent 0 8px,rgba(255,235,190,.58) 9px 11px,transparent 12px 20px),repeating-linear-gradient(90deg,transparent 0 8px,rgba(35,25,20,.25) 9px 11px,transparent 12px 20px)}
+.gift .box-ribbon-v,.gift .box-ribbon-h,.gift .lid-ribbon-v,.gift .lid-ribbon-h{position:absolute;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.18),var(--gift-ribbon) 24%,#fff5d5 50%,var(--gift-ribbon) 76%,rgba(0,0,0,.18));box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.gift .box-ribbon-v{top:0;bottom:0;left:45%;width:10%}
+.gift .box-ribbon-h{left:0;right:0;top:44%;height:12%}
+.gift .number{position:absolute;z-index:8;top:7px;right:8px;display:block;min-width:25px;padding:4px 5px;border-radius:5px;background:rgba(38,23,19,.58);border:1px solid rgba(255,238,199,.65);color:#fff9e9;font:700 12px/1 Arial,sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.75);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.gift .gift-message{
+  position:absolute;z-index:3;inset:8% 7%;display:flex;align-items:center;justify-content:center;
+  padding:9px;overflow:hidden;border:1px solid #d5c19d;border-radius:5px;
+  background:linear-gradient(145deg,#fffdf5,#f1e4ca 68%,#e6d3b2);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),inset 0 2px 7px rgba(100,72,43,.12),0 2px 5px rgba(0,0,0,.18);
+  color:#49372c;text-align:center;font-family:"Palatino Linotype",Palatino,Georgia,serif;
+  font-size:clamp(13px,1.08vw,17px);font-weight:600;line-height:1.28;letter-spacing:.005em;
+  overflow-wrap:anywhere;hyphens:auto;text-shadow:0 1px 0 rgba(255,255,255,.65);
+  opacity:0;visibility:hidden;transition:opacity .32s ease .18s,visibility .32s ease .18s;
+}
+.gift.size-short .gift-message{font-size:clamp(14px,1.2vw,18px)}
+.gift.size-long .gift-message{font-size:clamp(12px,.96vw,15px);line-height:1.24}
+.gift.size-extra .gift-message{font-size:clamp(12px,.9vw,14px);line-height:1.24}
+.gift .gift-lid{position:absolute;z-index:9;inset:-4px -3px auto;height:40%;border:1px solid rgba(255,242,210,.8);border-radius:9px;background:linear-gradient(145deg,rgba(255,255,255,.36),transparent 30% 65%,rgba(0,0,0,.18)),linear-gradient(135deg,var(--gift-a),var(--gift-b));box-shadow:0 7px 11px rgba(0,0,0,.45),inset 0 2px 5px rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.22);transform-origin:75% 55%;transition:transform .82s cubic-bezier(.18,.76,.25,1),opacity .78s ease}
+.gift .gift-lid::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,246,220,.55);border-radius:5px}
+.gift .lid-ribbon-v{top:0;bottom:0;left:45%;width:10%}
+.gift .lid-ribbon-h{left:0;right:0;top:43%;height:14%}
+.gift .lid-bow{position:absolute;left:50%;top:50%;width:36px;height:21px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.42))}
+.gift .lid-bow::before,.gift .lid-bow::after{content:"";position:absolute;top:2px;width:18px;height:13px;border:4px solid var(--gift-ribbon);background:linear-gradient(135deg,rgba(255,255,255,.4),transparent);border-radius:90% 15% 90% 15%}
+.gift .lid-bow::before{left:0;transform:rotate(25deg)}
+.gift .lid-bow::after{right:0;transform:scaleX(-1) rotate(25deg)}
+.gift:hover,.gift:focus-visible{filter:brightness(1.13) saturate(1.12);box-shadow:0 15px 22px rgba(0,0,0,.43);outline:2px solid #f4d79b;outline-offset:3px}
+.gift:focus-visible{z-index:12}
+.gift.opened{cursor:default;box-shadow:inset 0 5px 13px rgba(0,0,0,.28),0 6px 10px rgba(0,0,0,.23)}
+.gift.opened .gift-lid{transform:translate(78%,-42%) rotate(31deg);opacity:0;pointer-events:none}
+.gift.opened .gift-message{opacity:1;visibility:visible}
+.gift.opened .box-ribbon-v,.gift.opened .box-ribbon-h{opacity:.12}
+.gift.opening{animation:gift-open-glow .35s ease-out}
+@keyframes gift-open-glow{0%{filter:brightness(1)}45%{filter:brightness(1.28)}100%{filter:brightness(1)}}
+
+/* Responsive: disposizione ad incastro anche su tablet e telefono. */
+@media(max-width:1050px){
+  .gift-grid{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:clamp(50px,6vw,65px)}
+  .gift.size-short{grid-column:span 2;grid-row:span 2}
+  .gift.size-medium{grid-column:span 3;grid-row:span 2}
+  .gift.size-long{grid-column:span 3;grid-row:span 3}
+  .gift.size-extra{grid-column:span 4;grid-row:span 4}
+}
+@media(max-width:760px){
+  .gift-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(54px,13vw,74px);gap:8px}
+  .gift.size-short,.gift.size-medium{grid-column:span 2;grid-row:span 2}
+  .gift.size-long{grid-column:span 2;grid-row:span 3}
+  .gift.size-extra{grid-column:span 4;grid-row:span 5}
+  .gift .gift-message{inset:7% 6%;padding:5px;font-size:clamp(11px,2.7vw,14px);line-height:1.23}
+  .gift.size-short .gift-message{font-size:clamp(13px,3vw,16px)}
+  .gift.size-long .gift-message{font-size:clamp(10px,2.35vw,12px)}
+  .gift.size-extra .gift-message{font-size:clamp(11px,2.55vw,13px);line-height:1.24}
+  .gift .number{top:5px;right:5px;min-width:22px;padding:3px;font-size:10px}
+  .gift .lid-bow{transform:translate(-50%,-50%) scale(.82)}
+}
+@media(max-width:390px){
+  .gift-grid{grid-auto-rows:clamp(50px,12vw,64px);gap:6px}
+  .gift.size-extra{grid-row:span 5}
+  .gift .gift-message{font-size:10px}
+  .gift.size-long .gift-message{font-size:9.5px}
+  .gift.size-extra .gift-message{font-size:10px}
+}
+
+
+/* =========================================================
+   ULTIMO RITOCCO — pacchi più grandi, profondità e luce
+   ========================================================= */
+
+/* Più spazio fisico per leggere i messaggi senza tagli. */
+.gift-grid {
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:clamp(62px,5.8vw,82px);
+  gap:clamp(12px,1.15vw,17px);
+  padding:22px 8px 14px;
+}
+.gift.size-short {grid-column:span 3;grid-row:span 2}
+.gift.size-medium {grid-column:span 4;grid-row:span 3}
+.gift.size-long {grid-column:span 4;grid-row:span 4}
+.gift.size-extra {grid-column:span 6;grid-row:span 4}
+
+/* Effetto cartone spesso, vernice lucida e luce laterale. */
+.gift {
+  border-width:2px;
+  border-color:rgba(255,239,205,.9);
+  border-radius:12px;
+  box-shadow:
+    inset 0 3px 6px rgba(255,255,255,.48),
+    inset 0 -12px 18px rgba(0,0,0,.24),
+    inset 3px 0 7px rgba(255,255,255,.13),
+    0 12px 18px rgba(0,0,0,.34),
+    0 3px 0 rgba(255,255,255,.13);
+}
+.gift::after {
+  background:
+    linear-gradient(112deg,transparent 0 23%,rgba(255,255,255,.2) 35%,transparent 47%),
+    linear-gradient(145deg,rgba(255,255,255,.2),transparent 38% 72%,rgba(0,0,0,.12));
+  opacity:1;
+}
+.gift .gift-lid {
+  height:43%;
+  border-width:2px;
+  border-radius:11px;
+  box-shadow:
+    0 10px 13px rgba(0,0,0,.46),
+    0 2px 0 rgba(255,255,255,.25),
+    inset 0 3px 7px rgba(255,255,255,.48),
+    inset 0 -6px 10px rgba(0,0,0,.25);
+}
+.gift .gift-lid::after {
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:8px;
+  background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 36% 72%,rgba(0,0,0,.1));
+  pointer-events:none;
+}
+
+/* Numerino in primo piano: resta sopra al coperchio anche da chiuso. */
+.gift .number {
+  z-index:15;
+  top:9px;
+  right:10px;
+  min-width:30px;
+  padding:5px 7px;
+  border:1px solid rgba(255,245,219,.92);
+  border-radius:6px;
+  background:linear-gradient(145deg,rgba(54,34,25,.82),rgba(30,20,17,.7));
+  color:#fff9e9;
+  font-size:13px;
+  letter-spacing:.04em;
+  box-shadow:0 2px 5px rgba(0,0,0,.38),inset 0 1px 1px rgba(255,255,255,.25);
+}
+
+/* Fiocco più pieno, con anelli lucidi e nodo centrale. */
+.gift .lid-bow {
+  width:48px;
+  height:28px;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.48));
+}
+.gift .lid-bow::before,
+.gift .lid-bow::after {
+  top:3px;
+  width:23px;
+  height:17px;
+  border-width:5px;
+  background:linear-gradient(135deg,#fff8df 0%,var(--gift-ribbon) 35%,#b58a48 100%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 1px 2px rgba(0,0,0,.2);
+}
+.gift .lid-bow::before {left:0;transform:rotate(25deg)}
+.gift .lid-bow::after {right:0;transform:scaleX(-1) rotate(25deg)}
+.gift .lid-bow {
+  background:radial-gradient(ellipse at 50% 50%,#fff5cf 0 18%,var(--gift-ribbon) 24% 43%,#9a713d 49%,transparent 53%);
+}
+
+/* Testo più ampio e leggibile, con carta avorio e margine interno. */
+.gift .gift-message {
+  inset:9% 7%;
+  padding:clamp(10px,1.1vw,16px);
+  border-width:1.5px;
+  border-radius:7px;
+  font-size:clamp(15px,1.12vw,18px);
+  line-height:1.32;
+  letter-spacing:.01em;
+  overflow:hidden;
+}
+.gift.size-short .gift-message {font-size:clamp(16px,1.25vw,19px)}
+.gift.size-medium .gift-message {font-size:clamp(15px,1.08vw,17px)}
+.gift.size-long .gift-message {font-size:clamp(14px,1vw,16px);line-height:1.3}
+.gift.size-extra .gift-message {font-size:clamp(14px,.96vw,16px);line-height:1.3}
+
+/* Tablet: conserva le dimensioni generose e l'ordine naturale. */
+@media(max-width:1050px) and (min-width:761px) {
+  .gift-grid {
+    grid-template-columns:repeat(8,minmax(0,1fr));
+    grid-auto-rows:clamp(64px,7vw,82px);
+    gap:12px;
+  }
+  .gift.size-short {grid-column:span 3;grid-row:span 2}
+  .gift.size-medium {grid-column:span 4;grid-row:span 3}
+  .gift.size-long {grid-column:span 4;grid-row:span 4}
+  .gift.size-extra {grid-column:span 6;grid-row:span 4}
+}
+
+/* Telefono: una sola colonna, dal regalo 1 in alto al 24 in fondo.
+   Ogni confezione diventa larga quanto lo schermo e più alta se il testo è lungo. */
+@media(max-width:760px) {
+  .gift-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-auto-rows:auto;
+    grid-auto-flow:row;
+    gap:16px;
+    padding:12px 5px 24px;
+  }
+  .gift,
+  .gift.size-short,
+  .gift.size-medium,
+  .gift.size-long,
+  .gift.size-extra {
+    grid-column:1;
+    grid-row:auto;
+    width:100%;
+    min-height:0;
+    height:auto;
+  }
+  .gift.size-short {height:190px}
+  .gift.size-medium {height:225px}
+  .gift.size-long {height:285px}
+  .gift.size-extra {height:350px}
+  .gift .gift-message {
+    inset:9% 7%;
+    padding:13px 15px;
+    font-size:clamp(16px,4.2vw,19px);
+    line-height:1.35;
+  }
+  .gift.size-short .gift-message {font-size:clamp(17px,4.4vw,20px)}
+  .gift.size-medium .gift-message {font-size:clamp(16px,4vw,19px)}
+  .gift.size-long .gift-message {font-size:clamp(15px,3.8vw,18px)}
+  .gift.size-extra .gift-message {font-size:clamp(15px,3.7vw,18px)}
+  .gift .number {
+    top:9px;
+    right:10px;
+    min-width:32px;
+    padding:6px 8px;
+    font-size:14px;
+  }
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(1.05)}
+  .gift .gift-lid {height:44%}
+}
+@media(max-width:390px) {
+  .gift.size-short {height:200px}
+  .gift.size-medium {height:245px}
+  .gift.size-long {height:310px}
+  .gift.size-extra {height:380px}
+  .gift .gift-message {padding:12px;font-size:16px}
+  .gift.size-long .gift-message,
+  .gift.size-extra .gift-message {font-size:15px}
+}
+
+/* Rispetta chi preferisce meno animazioni. */
+@media(prefers-reduced-motion:reduce) {
+  .gift,.gift .gift-lid,.gift .gift-message {transition:none!important;animation:none!important}
+}
+
+
+/* =========================================================
+   RITOCCO TESTI E VARIETÀ — niente parole spezzate
+   ========================================================= */
+
+/* Istruzione collocata sopra i regali, sotto il titolo. */
+.gift-instruction {
+  display:block;
+  width:100%;
+  margin:12px auto 18px;
+  padding:0 12px;
+  text-align:center;
+  color:#f7e8cb;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(15px,1.25vw,19px);
+  line-height:1.45;
+  text-shadow:0 2px 5px rgba(0,0,0,.7);
+}
+
+/* Non dividere mai le parole a metà: niente sillabazione automatica. */
+.gift .gift-message {
+  hyphens:none !important;
+  word-break:normal !important;
+  overflow-wrap:normal !important;
+  white-space:normal;
+  text-wrap:pretty;
+  padding:clamp(12px,1.35vw,19px);
+  font-size:clamp(16px,1.22vw,20px);
+  line-height:1.34;
+}
+
+/* Le misure sono più differenziate: anche i messaggi medi hanno spazio extra. */
+.gift.size-short {grid-column:span 3;grid-row:span 2}
+.gift.size-medium {grid-column:span 4;grid-row:span 3}
+.gift.size-long {grid-column:span 5;grid-row:span 4}
+.gift.size-extra {grid-column:span 6;grid-row:span 5}
+
+.gift.size-short .gift-message {font-size:clamp(17px,1.3vw,21px)}
+.gift.size-medium .gift-message {font-size:clamp(16px,1.18vw,19px)}
+.gift.size-long .gift-message {font-size:clamp(15px,1.08vw,18px)}
+.gift.size-extra .gift-message {font-size:clamp(15px,1.02vw,17px)}
+
+/* Tablet: mantiene pacchi di forme diverse e concede più altezza. */
+@media(max-width:1050px) and (min-width:761px) {
+  .gift-grid {
+    grid-template-columns:repeat(8,minmax(0,1fr));
+    grid-auto-rows:clamp(72px,7.8vw,92px);
+    gap:13px;
+  }
+  .gift.size-short {grid-column:span 3;grid-row:span 2}
+  .gift.size-medium {grid-column:span 4;grid-row:span 3}
+  .gift.size-long {grid-column:span 5;grid-row:span 4}
+  .gift.size-extra {grid-column:span 6;grid-row:span 5}
+}
+
+/* Telefono: ordine verticale 1–24, ma altezze diverse in base al messaggio. */
+@media(max-width:760px) {
+  .gift-instruction {
+    margin:10px auto 15px;
+    font-size:16px;
+    line-height:1.4;
+  }
+  .gift-grid {
+    grid-template-columns:minmax(0,1fr);
+    grid-auto-flow:row;
+    gap:17px;
+  }
+  .gift.size-short,.gift.size-medium,.gift.size-long,.gift.size-extra {
+    grid-column:1;
+    grid-row:auto;
+    width:100%;
+  }
+  .gift.size-short {height:220px}
+  .gift.size-medium {height:285px}
+  .gift.size-long {height:355px}
+  .gift.size-extra {height:440px}
+  .gift .gift-message {
+    inset:9% 7%;
+    padding:16px 18px;
+    font-size:clamp(17px,4.35vw,20px);
+    line-height:1.38;
+    hyphens:none !important;
+    word-break:normal !important;
+    overflow-wrap:normal !important;
+  }
+  .gift.size-short .gift-message {font-size:clamp(18px,4.6vw,21px)}
+  .gift.size-medium .gift-message {font-size:clamp(17px,4.2vw,20px)}
+  .gift.size-long .gift-message {font-size:clamp(16px,3.95vw,19px)}
+  .gift.size-extra .gift-message {font-size:clamp(16px,3.8vw,18px)}
+}
+@media(max-width:390px) {
+  .gift.size-short {height:230px}
+  .gift.size-medium {height:305px}
+  .gift.size-long {height:385px}
+  .gift.size-extra {height:475px}
+  .gift .gift-message {padding:15px;font-size:17px}
+  .gift.size-long .gift-message,.gift.size-extra .gift-message {font-size:16px}
+}
+
+
+/* =========================================================
+   REV3 — leggibilità dei messaggi, composizione casuale e footer rimosso
+   ========================================================= */
+
+/* I messaggi lunghi possono andare a capo solo tra parole.
+   Il contenitore usa dimensioni più ampie e il testo non viene troncato. */
+.gift .gift-message {
+  hyphens:none !important;
+  word-break:keep-all !important;
+  overflow-wrap:normal !important;
+  white-space:normal;
+  text-wrap:pretty;
+  overflow:visible !important;
+  padding:clamp(14px,1.5vw,22px);
+  font-size:clamp(16px,1.18vw,19px);
+  line-height:1.35;
+}
+
+/* Le classi più lunghe hanno superfici nettamente maggiori. */
+.gift.size-short {grid-column:span 3;grid-row:span 2}
+.gift.size-medium {grid-column:span 4;grid-row:span 3}
+.gift.size-long {grid-column:span 5;grid-row:span 5}
+.gift.size-extra {grid-column:span 6;grid-row:span 6}
+.gift.size-long .gift-message {font-size:clamp(15px,1.05vw,17px)}
+.gift.size-extra .gift-message {font-size:clamp(15px,1vw,16px)}
+
+/* Il regalo 24 è evidenziato al centro dell'area calendario desktop. */
+.gift-final {
+  grid-column:5 / span 4 !important;
+  grid-row:span 4 !important;
+  transform:scale(1.04);
+  z-index:4;
+  box-shadow:0 0 0 3px rgba(255,224,160,.8),0 0 28px rgba(255,204,111,.48),0 14px 22px rgba(0,0,0,.4);
+}
+
+/* Firma discreta e istruzione entrambe in alto. */
+.gift-signature {
+  margin:0 auto 14px;
+  text-align:center;
+  color:#f4dfbb;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(13px,1vw,16px);
+  font-style:italic;
+  letter-spacing:.04em;
+  text-shadow:0 2px 5px rgba(0,0,0,.7);
+}
+.page-footer {display:none !important}
+
+/* Tablet: conserva l'ordine irregolare e lascia spazio ai testi lunghi. */
+@media(max-width:1050px) and (min-width:761px) {
+  .gift-grid {
+    grid-template-columns:repeat(8,minmax(0,1fr));
+    grid-auto-rows:clamp(78px,8.5vw,100px);
+    grid-auto-flow:dense;
+    gap:14px;
+  }
+  .gift.size-short {grid-column:span 3;grid-row:span 2}
+  .gift.size-medium {grid-column:span 4;grid-row:span 3}
+  .gift.size-long {grid-column:span 5;grid-row:span 5}
+  .gift.size-extra {grid-column:span 6;grid-row:span 6}
+  .gift-final {grid-column:3 / span 4 !important;grid-row:span 4 !important}
+}
+
+/* Smartphone: numeri mescolati in ordine verticale, 24 in fondo.
+   Pacchi extra alti: il testo si adatta senza tagli o sillabazione. */
+@media(max-width:760px) {
+  .gift-grid {
+    grid-template-columns:minmax(0,1fr);
+    grid-auto-flow:row;
+    gap:18px;
+  }
+  .gift.size-short,.gift.size-medium,.gift.size-long,.gift.size-extra,.gift-final {
+    grid-column:1 !important;
+    grid-row:auto !important;
+    width:100%;
+    transform:none;
+  }
+  .gift.size-short {height:245px}
+  .gift.size-medium {height:330px}
+  .gift.size-long {height:410px}
+  .gift.size-extra {height:490px}
+  .gift-final {height:350px !important}
+  .gift .gift-message {
+    inset:9% 6%;
+    padding:18px 20px;
+    font-size:clamp(17px,4.2vw,20px);
+    line-height:1.38;
+    overflow:visible !important;
+    hyphens:none !important;
+    word-break:keep-all !important;
+    overflow-wrap:normal !important;
+  }
+  .gift.size-long .gift-message {font-size:clamp(16px,3.9vw,19px)}
+  .gift.size-extra .gift-message {font-size:clamp(16px,3.8vw,18px)}
+  .gift-final .gift-message {font-size:clamp(17px,4vw,20px)}
+}
+@media(max-width:390px) {
+  .gift.size-short {height:260px}
+  .gift.size-medium {height:350px}
+  .gift.size-long {height:440px}
+  .gift.size-extra {height:530px}
+  .gift-final {height:370px !important}
+  .gift .gift-message {padding:17px;font-size:17px}
+  .gift.size-long .gift-message,.gift.size-extra .gift-message {font-size:16px}
+}
+
+
+/* =========================================================
+   FIX2 — spazio extra ai messaggi segnalati e tasto Ricomincia
+   ========================================================= */
+
+/* I messaggi non devono essere tagliati: le parole vanno a capo solo negli spazi. */
+.gift .gift-message {
+  hyphens:none !important;
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+  white-space:normal !important;
+  text-wrap:pretty;
+  overflow:visible !important;
+  padding:clamp(16px,1.6vw,24px) !important;
+  line-height:1.38 !important;
+  font-size:clamp(16px,1.15vw,19px) !important;
+}
+
+/* Questi pacchi contengono messaggi più lunghi: più larghezza e altezza. */
+.gift-large-text {
+  grid-column:span 5 !important;
+  grid-row:span 6 !important;
+  min-height:390px;
+}
+.gift-large-text .gift-message {
+  font-size:clamp(16px,1.08vw,18px) !important;
+  padding:clamp(18px,1.8vw,26px) !important;
+}
+
+/* Distribuzione desktop più ampia: regali grandi e misure meno uniformi. */
+.gift-grid {
+  grid-template-columns:repeat(12,minmax(0,1fr)) !important;
+  grid-auto-rows:clamp(64px,5.9vw,82px) !important;
+  grid-auto-flow:dense !important;
+  gap:14px !important;
+}
+.gift.size-short {grid-column:span 3 !important;grid-row:span 2 !important}
+.gift.size-medium {grid-column:span 4 !important;grid-row:span 3 !important}
+.gift.size-long {grid-column:span 4 !important;grid-row:span 4 !important}
+.gift.size-extra {grid-column:span 5 !important;grid-row:span 5 !important}
+.gift-large-text {grid-column:span 5 !important;grid-row:span 6 !important}
+
+/* Il regalo 24 resta riconoscibile e centrato nella composizione desktop. */
+.gift-final {
+  grid-column:5 / span 4 !important;
+  grid-row:span 4 !important;
+  min-height:300px;
+}
+
+/* Il pulsante Ricomincia è l'unico elemento nel footer, piccolo e discreto. */
+.page-footer {
+  display:flex !important;
+  justify-content:center;
+  padding:8px 0 14px;
+}
+.reset-button {
+  appearance:none;
+  border:1px solid rgba(255,235,199,.35);
+  border-radius:20px;
+  padding:6px 13px;
+  background:rgba(38,28,25,.45);
+  color:rgba(255,241,216,.78);
+  font:500 11px/1.2 Georgia,serif;
+  letter-spacing:.04em;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.reset-button:hover,.reset-button:focus-visible {
+  background:rgba(65,44,35,.72);
+  color:#fff6e5;
+  outline:1px solid rgba(255,225,170,.65);
+}
+
+/* Tablet: le confezioni lunghe hanno ancora più righe a disposizione. */
+@media(max-width:1050px) and (min-width:761px) {
+  .gift-grid {
+    grid-template-columns:repeat(8,minmax(0,1fr)) !important;
+    grid-auto-rows:clamp(72px,8vw,94px) !important;
+  }
+  .gift.size-short {grid-column:span 3 !important;grid-row:span 2 !important}
+  .gift.size-medium {grid-column:span 4 !important;grid-row:span 3 !important}
+  .gift.size-long {grid-column:span 4 !important;grid-row:span 4 !important}
+  .gift.size-extra {grid-column:span 5 !important;grid-row:span 5 !important}
+  .gift-large-text {grid-column:span 6 !important;grid-row:span 5 !important;min-height:440px}
+  .gift-final {grid-column:3 / span 4 !important;grid-row:span 4 !important}
+}
+
+/* Smartphone: ordine verticale, altezza generosa e testo intero. */
+@media(max-width:760px) {
+  .gift-grid {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-auto-rows:auto !important;
+    grid-auto-flow:row !important;
+    gap:17px !important;
+  }
+  .gift,.gift.size-short,.gift.size-medium,.gift.size-long,.gift.size-extra,
+  .gift-large-text,.gift-final {
+    grid-column:1 !important;
+    grid-row:auto !important;
+    width:100%;
+    transform:none;
+  }
+  .gift.size-short {height:250px !important}
+  .gift.size-medium {height:310px !important}
+  .gift.size-long {height:370px !important}
+  .gift.size-extra {height:440px !important}
+  .gift-large-text {height:500px !important;min-height:500px}
+  .gift-final {height:420px !important;min-height:420px}
+  .gift .gift-message {
+    inset:9% 6% !important;
+    padding:20px 22px !important;
+    font-size:clamp(17px,4.2vw,20px) !important;
+    line-height:1.4 !important;
+    overflow:visible !important;
+    hyphens:none !important;
+    word-break:normal !important;
+    overflow-wrap:break-word !important;
+  }
+  .gift-large-text .gift-message {font-size:clamp(17px,4vw,20px) !important}
+  .gift .number {z-index:15;top:9px;right:10px}
+  .page-footer {padding:8px 0 12px}
+}
+@media(max-width:390px) {
+  .gift-large-text {height:540px !important;min-height:540px}
+  .gift.size-extra {height:470px !important}
+  .gift.size-long {height:400px !important}
+  .gift .gift-message {padding:18px !important;font-size:17px !important}
+}
+
+
+/* =========================================================
+   FIX LAYOUT — griglia senza collisioni e responsive stabile
+   ========================================================= */
+
+/* Ogni regalo occupa esclusivamente le proprie celle della griglia.
+   Le righe hanno un'altezza definita, quindi gli elementi non possono invadere
+   lo spazio del pacco successivo. */
+.gift-grid {
+  display:grid !important;
+  grid-template-columns:repeat(12,minmax(0,1fr)) !important;
+  grid-auto-rows:76px !important;
+  grid-auto-flow:row dense !important;
+  align-items:stretch !important;
+  justify-items:stretch !important;
+  gap:14px !important;
+  width:100%;
+  height:auto !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  padding:18px 8px 24px !important;
+  box-sizing:border-box !important;
+}
+.gift,
+.gift.size-short,
+.gift.size-medium,
+.gift.size-long,
+.gift.size-extra,
+.gift.gift-large-text,
+.gift.gift-final {
+  position:relative !important;
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  align-self:stretch !important;
+  justify-self:stretch !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+  transform:none;
+}
+
+/* Misure volutamente differenti ma sempre coerenti con le righe occupate. */
+.gift.size-short {grid-column:span 3 !important;grid-row:span 2 !important}
+.gift.size-medium {grid-column:span 4 !important;grid-row:span 3 !important}
+.gift.size-long {grid-column:span 5 !important;grid-row:span 4 !important}
+.gift.size-extra {grid-column:span 6 !important;grid-row:span 5 !important}
+.gift.gift-large-text {grid-column:span 5 !important;grid-row:span 6 !important;min-height:0 !important}
+.gift.gift-final {
+  grid-column:5 / span 4 !important;
+  grid-row:span 4 !important;
+  z-index:2;
+}
+
+/* Il testo resta dentro il fondo beige del pacco, senza clipping e senza parole spezzate. */
+.gift .gift-message {
+  inset:9% 7% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:clamp(12px,1.35vw,20px) !important;
+  box-sizing:border-box !important;
+  overflow-wrap:break-word !important;
+  word-break:normal !important;
+  hyphens:none !important;
+  overflow:hidden !important;
+  line-height:1.32 !important;
+  font-size:clamp(14px,1.08vw,18px) !important;
+}
+.gift.gift-large-text .gift-message {
+  font-size:clamp(14px,1vw,17px) !important;
+  padding:clamp(14px,1.5vw,22px) !important;
+}
+.gift .gift-lid {max-width:none !important}
+
+/* Tablet: 8 colonne, con righe più alte e span ridimensionati. */
+@media(max-width:1050px) and (min-width:761px) {
+  .gift-grid {
+    grid-template-columns:repeat(8,minmax(0,1fr)) !important;
+    grid-auto-rows:82px !important;
+    gap:13px !important;
+  }
+  .gift.size-short {grid-column:span 2 !important;grid-row:span 2 !important}
+  .gift.size-medium {grid-column:span 3 !important;grid-row:span 3 !important}
+  .gift.size-long {grid-column:span 4 !important;grid-row:span 4 !important}
+  .gift.size-extra {grid-column:span 5 !important;grid-row:span 5 !important}
+  .gift.gift-large-text {grid-column:span 5 !important;grid-row:span 6 !important}
+  .gift.gift-final {grid-column:3 / span 4 !important;grid-row:span 4 !important}
+}
+
+/* Smartphone: una colonna; l'ordine visuale segue quello dei regali.
+   L'altezza è assegnata al contenitore e non dipende da righe condivise. */
+@media(max-width:760px) {
+  .gift-grid {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-auto-rows:auto !important;
+    grid-auto-flow:row !important;
+    gap:16px !important;
+    padding:14px 5px 22px !important;
+  }
+  .gift,
+  .gift.size-short,
+  .gift.size-medium,
+  .gift.size-long,
+  .gift.size-extra,
+  .gift.gift-large-text,
+  .gift.gift-final {
+    grid-column:1 !important;
+    grid-row:auto !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    aspect-ratio:auto !important;
+    transform:none !important;
+  }
+  .gift.size-short {height:230px !important}
+  .gift.size-medium {height:285px !important}
+  .gift.size-long {height:350px !important}
+  .gift.size-extra {height:420px !important}
+  .gift.gift-large-text {height:470px !important}
+  .gift.gift-final {height:380px !important}
+  .gift .gift-message {
+    inset:9% 6% !important;
+    padding:18px !important;
+    font-size:clamp(16px,4.2vw,19px) !important;
+    line-height:1.36 !important;
+  }
+  .gift.gift-large-text .gift-message {
+    font-size:clamp(16px,4vw,19px) !important;
+    padding:20px !important;
+  }
+  .gift .number {z-index:15 !important}
+  .page-footer {display:flex !important}
+}
+@media(max-width:390px) {
+  .gift.size-short {height:245px !important}
+  .gift.size-medium {height:305px !important}
+  .gift.size-long {height:375px !important}
+  .gift.size-extra {height:450px !important}
+  .gift.gift-large-text {height:510px !important}
+  .gift.gift-final {height:400px !important}
+  .gift .gift-message {font-size:16px !important;padding:16px !important}
+}
+
+
+/* =========================================================
+   ATMOSFERA BAITA — cambia solo il piano su cui poggiano i regali.
+   Lo sfondo generale della stanza rimane invariato.
+   ========================================================= */
+
+.calendar-area {
+  position:relative !important;
+  isolation:isolate;
+  overflow:visible !important;
+  width:min(1040px,84%) !important;
+  margin:34px auto 30px !important;
+  padding:22px 22px 26px !important;
+  border:2px solid rgba(201,157,104,.82);
+  border-radius:15px;
+  background:
+    linear-gradient(180deg,rgba(255,228,180,.12),transparent 16% 84%,rgba(28,15,9,.24)),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 73px,
+      rgba(35,19,12,.42) 74px 77px,
+      rgba(255,222,174,.11) 78px 80px,
+      transparent 81px 148px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,230,190,.045) 0 1px,
+      transparent 1px 165px
+    ),
+    linear-gradient(90deg,#70452d 0%,#895b3b 18%,#75482f 37%,#956342 58%,#70432d 78%,#855638 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(255,229,183,.22),
+    inset 0 -12px 24px rgba(27,13,8,.35),
+    0 17px 32px rgba(0,0,0,.4),
+    0 0 0 5px rgba(63,38,25,.35),
+    0 0 0 7px rgba(226,190,139,.22);
+}
+
+/* Venature, nodi del legno e riflesso caldo sulle assi. */
+.calendar-area::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:12px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12% 21%,rgba(43,22,13,.38) 0 2px,transparent 3px 30px),
+    radial-gradient(ellipse at 76% 68%,rgba(42,21,12,.3) 0 2px,transparent 3px 35px),
+    repeating-linear-gradient(3deg,transparent 0 18px,rgba(255,226,183,.045) 19px 20px,transparent 21px 42px),
+    linear-gradient(115deg,rgba(255,239,205,.12),transparent 30% 70%,rgba(27,14,9,.14));
+  opacity:.95;
+}
+
+/* Filo di lucine natalizie sopra la mensola, con bagliore morbido. */
+.calendar-area::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  left:4%;
+  right:4%;
+  top:5px;
+  height:19px;
+  border-top:2px solid rgba(35,24,17,.72);
+  border-radius:50% 50% 0 0;
+  background:
+    radial-gradient(circle at 5% 13px,#ffe8a6 0 3px,rgba(255,211,119,.42) 4px,transparent 10px),
+    radial-gradient(circle at 16% 8px,#f6a66f 0 3px,rgba(246,166,111,.35) 4px,transparent 10px),
+    radial-gradient(circle at 27% 5px,#d8efb2 0 3px,rgba(216,239,178,.32) 4px,transparent 10px),
+    radial-gradient(circle at 39% 4px,#ffe6a0 0 3px,rgba(255,230,160,.4) 4px,transparent 10px),
+    radial-gradient(circle at 51% 5px,#f3a0a0 0 3px,rgba(243,160,160,.35) 4px,transparent 10px),
+    radial-gradient(circle at 63% 7px,#ffe8a6 0 3px,rgba(255,211,119,.4) 4px,transparent 10px),
+    radial-gradient(circle at 75% 10px,#c7e9bc 0 3px,rgba(199,233,188,.35) 4px,transparent 10px),
+    radial-gradient(circle at 87% 8px,#f6a66f 0 3px,rgba(246,166,111,.35) 4px,transparent 10px),
+    radial-gradient(circle at 97% 13px,#ffe8a6 0 3px,rgba(255,211,119,.4) 4px,transparent 10px);
+  filter:drop-shadow(0 0 5px rgba(255,205,118,.55));
+  animation:bauble-glow 3.8s ease-in-out infinite alternate;
+}
+
+/* Mantiene tutti i pacchi e i titoli davanti alla superficie in legno. */
+.calendar-topline,
+.gift-grid,
+.gift-instruction,
+.gift-signature,
+.calendar-area > * {
+  position:relative;
+  z-index:3;
+}
+.calendar-topline {
+  color:#ffe3b0 !important;
+  border-bottom-color:rgba(255,220,167,.38) !important;
+  text-shadow:0 1px 3px rgba(34,17,9,.75);
+  padding-top:7px !important;
+}
+.tiny-spark {color:#ffe5a7 !important;text-shadow:0 0 8px rgba(255,218,139,.7)}
+
+/* Piccole decorazioni natalizie ai bordi della tavola. */
+.calendar-area .gift-grid {
+  background:
+    radial-gradient(circle at 1% 2%,rgba(255,224,159,.8) 0 2px,transparent 3px),
+    radial-gradient(circle at 99% 96%,rgba(255,224,159,.7) 0 2px,transparent 3px);
+  background-repeat:no-repeat;
+}
+.calendar-area .gift {
+  box-shadow:
+    inset 0 3px 6px rgba(255,255,255,.48),
+    inset 0 -12px 18px rgba(0,0,0,.24),
+    0 10px 15px rgba(26,13,8,.4),
+    0 0 0 1px rgba(255,236,198,.22);
+}
+
+/* Piccoli ornamenti sospesi agli angoli, senza coprire i pacchi. */
+.calendar-area .calendar-topline::before {
+  content:"✦  ❄  ✧";
+  position:absolute;
+  left:0;
+  top:-13px;
+  color:#f1d59e;
+  font:12px Georgia,serif;
+  letter-spacing:5px;
+  opacity:.9;
+  text-shadow:0 0 7px rgba(255,223,164,.65);
+}
+.calendar-area .calendar-topline::after {
+  content:"❄  ✧  ✦";
+  position:absolute;
+  right:0;
+  top:-13px;
+  color:#f1d59e;
+  font:12px Georgia,serif;
+  letter-spacing:5px;
+  opacity:.9;
+  text-shadow:0 0 7px rgba(255,223,164,.65);
+}
+
+@keyframes bauble-glow {
+  from {opacity:.78;filter:drop-shadow(0 0 3px rgba(255,205,118,.35))}
+  to {opacity:1;filter:drop-shadow(0 0 8px rgba(255,205,118,.8))}
+}
+
+@media(max-width:1050px) {
+  .calendar-area {width:min(850px,88%) !important;padding:20px 17px 23px !important}
+}
+@media(max-width:760px) {
+  .calendar-area {
+    width:calc(100% - 18px) !important;
+    margin:22px auto 24px !important;
+    padding:20px 12px 22px !important;
+    border-radius:12px;
+  }
+  .calendar-area::after {left:6%;right:6%;top:4px}
+  .calendar-area .calendar-topline::before,
+  .calendar-area .calendar-topline::after {font-size:10px;letter-spacing:2px}
+}
+
+
+/* =========================================================
+   FIOCCHI UNICI — nastri satinati, oro, perla e velluto
+   Ogni confezione riceve una variante diversa in base al suo numero.
+   ========================================================= */
+
+/* Base: nodo centrale lucido e code del nastro leggermente visibili. */
+.gift .lid-bow {
+  width:58px !important;
+  height:36px !important;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 49%,#fff8df 0 7%,#d7ae65 9% 15%,#9d713b 17% 20%,transparent 23%),
+    linear-gradient(110deg,transparent 0 39%,var(--gift-ribbon) 40% 46%,transparent 47% 53%,var(--gift-ribbon) 54% 60%,transparent 61%);
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.48));
+}
+.gift .lid-bow::before,
+.gift .lid-bow::after {
+  top:5px !important;
+  width:25px !important;
+  height:19px !important;
+  border:5px solid var(--gift-ribbon) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),var(--gift-ribbon) 38%,rgba(67,35,18,.28)) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.75),
+    inset 0 -3px 4px rgba(50,25,10,.22),
+    0 2px 3px rgba(0,0,0,.28) !important;
+  border-radius:85% 18% 82% 20% !important;
+}
+.gift .lid-bow::before {left:3px !important;transform:rotate(31deg) !important}
+.gift .lid-bow::after {right:3px !important;transform:scaleX(-1) rotate(31deg) !important}
+
+/* 1 — fiocco classico oro champagne. */
+.gift.bow-style-1 {--bow-metal:#e9c779}
+.gift.bow-style-1 .lid-bow::before,
+.gift.bow-style-1 .lid-bow::after {
+  border-color:#e8c46e !important;
+  background:linear-gradient(135deg,#fff7d9,#e9c46f 42%,#9e6d27) !important;
+}
+
+/* 2 — fiocco rosso rubino, più ampio e morbido. */
+.gift.bow-style-2 {--bow-metal:#bd4550}
+.gift.bow-style-2 .lid-bow {transform:translate(-50%,-50%) scale(1.13) rotate(-5deg) !important}
+.gift.bow-style-2 .lid-bow::before,
+.gift.bow-style-2 .lid-bow::after {
+  border-color:#c94c58 !important;
+  background:linear-gradient(135deg,#ffe0d7,#d85a61 45%,#7e202e) !important;
+  border-radius:90% 12% 90% 12% !important;
+}
+
+/* 3 — fiocco verde abete con riflesso satinato. */
+.gift.bow-style-3 .lid-bow::before,
+.gift.bow-style-3 .lid-bow::after {
+  border-color:#b7c98a !important;
+  background:linear-gradient(135deg,#f5f4ce,#a8bd79 45%,#405d37) !important;
+  border-radius:70% 28% 80% 18% !important;
+}
+
+/* 4 — fiocco perla/argento, più sottile ed elegante. */
+.gift.bow-style-4 .lid-bow {transform:translate(-50%,-50%) scale(.91) rotate(8deg) !important}
+.gift.bow-style-4 .lid-bow::before,
+.gift.bow-style-4 .lid-bow::after {
+  border-color:#e8e4d8 !important;
+  background:linear-gradient(135deg,#fff,#d7dce0 45%,#7e8992) !important;
+  border-width:4px !important;
+}
+
+/* 5 — doppio anello color rame rosato. */
+.gift.bow-style-5 .lid-bow {transform:translate(-50%,-50%) scale(1.18) !important}
+.gift.bow-style-5 .lid-bow::before,
+.gift.bow-style-5 .lid-bow::after {
+  border-color:#d99a76 !important;
+  background:linear-gradient(135deg,#ffe5ca,#d99874 48%,#8d4e3b) !important;
+  border-radius:50% 50% 72% 18% !important;
+}
+
+/* 6 — fiocco blu ghiaccio con finitura metallica. */
+.gift.bow-style-6 .lid-bow::before,
+.gift.bow-style-6 .lid-bow::after {
+  border-color:#c6e1e9 !important;
+  background:linear-gradient(135deg,#fff,#b9dce8 44%,#527c91) !important;
+  border-radius:80% 20% 65% 30% !important;
+}
+
+/* 7 — fiocco viola ametista con piega diagonale. */
+.gift.bow-style-7 .lid-bow {transform:translate(-50%,-50%) rotate(-12deg) scale(1.06) !important}
+.gift.bow-style-7 .lid-bow::before,
+.gift.bow-style-7 .lid-bow::after {
+  border-color:#d7b4e8 !important;
+  background:linear-gradient(135deg,#fff0ff,#bd8bd2 45%,#633b82) !important;
+  border-radius:88% 18% 65% 28% !important;
+}
+
+/* Piccoli codini decorativi, integrati nel fiocco senza cambiare la scatola. */
+.gift.bow-style-1 .lid-bow,
+.gift.bow-style-5 .lid-bow {
+  background:
+    radial-gradient(ellipse at 50% 48%,#fff8df 0 8%,#bd8e42 10% 16%,transparent 18%),
+    linear-gradient(72deg,transparent 0 40%,var(--gift-ribbon) 41% 47%,transparent 48%),
+    linear-gradient(108deg,transparent 0 53%,var(--gift-ribbon) 54% 60%,transparent 61%);
+}
+.gift.bow-style-3 .lid-bow,
+.gift.bow-style-6 .lid-bow {
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.38)) drop-shadow(0 3px 2px rgba(0,0,0,.42));
+}
+.gift.bow-style-2 .lid-bow,
+.gift.bow-style-7 .lid-bow {
+  filter:drop-shadow(0 0 5px rgba(255,220,180,.35)) drop-shadow(0 4px 3px rgba(0,0,0,.45));
+}
+
+/* Su tablet e telefono i fiocchi restano proporzionati e centrati sul coperchio. */
+@media(max-width:760px) {
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(.96) !important}
+  .gift.bow-style-2 .lid-bow,
+  .gift.bow-style-5 .lid-bow {transform:translate(-50%,-50%) scale(1.06) !important}
+}
+
+
+/* =========================================================
+   BAITA COMPLETA — pareti in legno, luce del camino e decorazioni laterali.
+   Il calendario NON diventa una scheda o un pannello separato:
+   i pacchi poggiano direttamente sulla scena della stanza.
+   Lo sfondo esterno della pagina resta invariato.
+   ========================================================= */
+
+/* Parete continua di assi marroni: nessun riquadro dietro ai regali. */
+.scene {
+  background:
+    radial-gradient(ellipse at 79% 70%,rgba(255,157,72,.25),transparent 38%),
+    radial-gradient(ellipse at 48% 78%,rgba(255,190,112,.16),transparent 48%),
+    linear-gradient(180deg,#493022 0%,#67432e 48%,#80563a 100%) !important;
+  border-color:rgba(207,163,111,.48) !important;
+}
+.room-wall {
+  inset:0 0 105px !important;
+  background:
+    /* luce calda del camino che si diffonde sulle assi */
+    radial-gradient(ellipse at 87% 76%,rgba(255,151,65,.34),transparent 35%),
+    radial-gradient(ellipse at 72% 88%,rgba(255,194,116,.19),transparent 46%),
+    radial-gradient(ellipse at 16% 78%,rgba(255,185,108,.13),transparent 37%),
+    /* venature fini e irregolari */
+    repeating-linear-gradient(2deg,transparent 0 17px,rgba(255,218,170,.055) 18px,transparent 20px 37px),
+    repeating-linear-gradient(-1deg,transparent 0 63px,rgba(34,17,10,.26) 64px 67px,rgba(255,220,178,.12) 68px 70px,transparent 71px 132px),
+    /* giunzioni verticali sfalsate tra le assi */
+    repeating-linear-gradient(90deg,transparent 0 238px,rgba(35,18,11,.22) 239px 242px,rgba(255,218,176,.08) 243px 244px,transparent 245px 475px),
+    /* tonalità diverse del legno, tutte marroni */
+    linear-gradient(90deg,#503323 0%,#70482f 17%,#5e3b27 34%,#805638 52%,#62402b 69%,#795033 86%,#4d3022 100%) !important;
+  box-shadow:inset 0 -35px 55px rgba(32,16,9,.25);
+}
+
+/* Nodi naturali del legno, distribuiti sulla parete. */
+.room-wall::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 20px 7px at 12% 24%,rgba(35,17,10,.3) 0 35%,rgba(218,169,116,.16) 42%,transparent 68%),
+    radial-gradient(ellipse 25px 8px at 44% 51%,rgba(35,17,10,.26) 0 32%,rgba(218,169,116,.13) 43%,transparent 68%),
+    radial-gradient(ellipse 18px 6px at 82% 31%,rgba(35,17,10,.28) 0 34%,rgba(218,169,116,.13) 45%,transparent 70%),
+    radial-gradient(ellipse 22px 7px at 68% 82%,rgba(35,17,10,.24) 0 33%,rgba(218,169,116,.12) 45%,transparent 70%),
+    linear-gradient(115deg,rgba(255,226,185,.08),transparent 26% 74%,rgba(22,10,5,.13));
+  opacity:.9;
+}
+
+/* Bagliore ambientale ambrato: la luce arriva dal lato del camino. */
+.room-glow {
+  inset:auto 0 70px !important;
+  height:390px !important;
+  background:
+    radial-gradient(ellipse at 88% 86%,rgba(255,133,48,.28),transparent 44%),
+    radial-gradient(ellipse at 76% 92%,rgba(255,190,107,.2),transparent 58%),
+    radial-gradient(ellipse at 30% 100%,rgba(255,177,96,.1),transparent 52%) !important;
+  mix-blend-mode:screen;
+  opacity:.9;
+  pointer-events:none;
+}
+
+/* Il calendario resta trasparente: le assi continuano sotto e intorno ai pacchi. */
+.calendar-area {
+  width:min(1040px,84%) !important;
+  margin:30px auto 30px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  isolation:auto !important;
+}
+.calendar-area::before,
+.calendar-area::after {
+  content:none !important;
+  display:none !important;
+}
+.calendar-topline {
+  border-bottom-color:rgba(255,224,184,.35) !important;
+  color:#f3d4a7 !important;
+  text-shadow:0 2px 5px rgba(28,13,7,.8);
+}
+.gift-instruction,
+.gift-signature {
+  color:#f8e4c4 !important;
+  text-shadow:0 2px 7px rgba(25,12,7,.85);
+}
+
+/* Ghirlande verticali sui due lati della stanza, senza coprire i regali. */
+.room-content::before,
+.room-content::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:150px;
+  bottom:48px;
+  width:24px;
+  pointer-events:none;
+  opacity:.92;
+  background:
+    radial-gradient(circle at 50% 12px,#f6d88e 0 3px,rgba(255,198,103,.38) 4px,transparent 10px),
+    radial-gradient(circle at 50% 58px,#c6d99b 0 3px,rgba(180,212,143,.3) 4px,transparent 10px),
+    radial-gradient(circle at 50% 104px,#d97959 0 3px,rgba(217,121,89,.3) 4px,transparent 10px),
+    radial-gradient(circle at 50% 150px,#f6d88e 0 3px,rgba(255,198,103,.38) 4px,transparent 10px),
+    radial-gradient(circle at 50% 196px,#c6d99b 0 3px,rgba(180,212,143,.3) 4px,transparent 10px),
+    linear-gradient(90deg,transparent 45%,rgba(49,31,20,.8) 47% 53%,transparent 55%);
+  background-repeat:repeat-y;
+  background-size:24px 220px;
+  filter:drop-shadow(0 0 5px rgba(255,191,99,.24));
+}
+.room-content::before {left:8px}
+.room-content::after {right:8px}
+
+/* Piccoli rametti di abete, bacche e fiocchi di neve lungo i bordi. */
+.scene::before,
+.scene::after {
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  color:#e7c58e;
+  text-shadow:0 0 8px rgba(255,201,119,.48),0 2px 4px rgba(24,12,7,.75);
+  font-family:Georgia,serif;
+  letter-spacing:8px;
+  opacity:.88;
+}
+.scene::before {
+  content:"✦  ❄  ✧  ✦  ❄";
+  left:13px;
+  top:34%;
+  writing-mode:vertical-rl;
+  font-size:15px;
+}
+.scene::after {
+  content:"❄  ✧  ✦  ❄  ✧";
+  right:13px;
+  top:38%;
+  writing-mode:vertical-rl;
+  font-size:14px;
+}
+
+/* La ghirlanda superiore si scalda e diventa più luminosa. */
+.garland {
+  filter:drop-shadow(0 0 7px rgba(255,190,100,.32));
+}
+.garland i {
+  box-shadow:0 0 9px 3px rgba(255,190,104,.34),0 0 18px rgba(255,175,82,.2) !important;
+}
+
+/* Decorazioni laterali già presenti: più calde e visibili sulla parete marrone. */
+.tree {
+  filter:drop-shadow(0 8px 9px rgba(22,10,5,.42));
+}
+.tree-star {
+  text-shadow:0 0 9px rgba(255,219,140,.9),0 0 22px rgba(255,182,85,.55);
+}
+.shelf,.mantel,.hearth {
+  box-shadow:0 5px 12px rgba(24,11,5,.4),inset 0 2px rgba(255,220,177,.15) !important;
+}
+.firebox {
+  box-shadow:0 0 28px rgba(255,121,38,.42),inset 0 0 20px rgba(255,152,57,.2);
+}
+.flame {
+  filter:drop-shadow(0 0 9px rgba(255,139,49,.75));
+}
+
+/* Su schermi piccoli il legno continua su tutta la larghezza e i bordi restano discreti. */
+@media(max-width:1050px) {
+  .calendar-area {width:min(850px,88%) !important}
+  .room-content::before {left:4px}
+  .room-content::after {right:4px}
+}
+@media(max-width:760px) {
+  .calendar-area {
+    width:100% !important;
+    margin:25px auto 25px !important;
+    padding:0 !important;
+  }
+  .room-content::before,
+  .room-content::after {
+    width:12px;
+    opacity:.55;
+    top:175px;
+    bottom:35px;
+    background-size:12px 190px;
+  }
+  .scene::before,.scene::after {
+    font-size:10px;
+    letter-spacing:4px;
+    opacity:.62;
+  }
+  .scene::before {left:3px}
+  .scene::after {right:3px}
+  .room-glow {height:300px !important}
+}
+
+
+/* =========================================================
+   FIAMMA VIVA — la luce del camino pulsa e si diffonde sulle pareti.
+   L'effetto resta concentrato nell'angolo del camino e non altera i regali.
+   ========================================================= */
+
+/* Alone mobile sulla parete, come luce vera che cambia con le fiamme. */
+.room-wall::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  right:-5%;
+  bottom:-4%;
+  width:min(66%,760px);
+  height:76%;
+  opacity:.72;
+  transform-origin:88% 90%;
+  background:
+    radial-gradient(ellipse at 86% 82%,
+      rgba(255,244,190,.34) 0%,
+      rgba(255,185,99,.29) 13%,
+      rgba(255,130,54,.22) 29%,
+      rgba(220,91,36,.12) 48%,
+      transparent 72%);
+  filter:blur(15px);
+  mix-blend-mode:screen;
+  animation:firelight-wall 3.1s ease-in-out infinite alternate;
+}
+
+/* La luce più intensa si muove leggermente, senza spostare gli elementi. */
+.room-glow {
+  animation:firelight-room 2.45s ease-in-out infinite alternate !important;
+  transform-origin:88% 100%;
+  will-change:opacity,filter,transform;
+}
+
+.fireplace .firebox {
+  animation:fireplace-pulse 1.65s ease-in-out infinite alternate;
+  will-change:box-shadow;
+}
+.fireplace .flame-a {animation:flame-dance-a 1.05s ease-in-out infinite alternate}
+.fireplace .flame-b {animation:flame-dance-b .82s ease-in-out infinite alternate}
+.fireplace .flame-c {animation:flame-dance-c 1.2s ease-in-out infinite alternate}
+
+@keyframes firelight-wall {
+  0% {
+    opacity:.48;
+    transform:scale(.91) translate(1.5%,1%);
+    filter:blur(18px);
+  }
+  35% {
+    opacity:.7;
+    transform:scale(1.015) translate(-.5%,-.5%);
+    filter:blur(14px);
+  }
+  68% {
+    opacity:.58;
+    transform:scale(.96) translate(.8%,.4%);
+    filter:blur(17px);
+  }
+  100% {
+    opacity:.86;
+    transform:scale(1.07) translate(-1%,-1.2%);
+    filter:blur(13px);
+  }
+}
+@keyframes firelight-room {
+  0% {opacity:.68;filter:brightness(.92) saturate(.95);transform:scale(1)}
+  30% {opacity:.88;filter:brightness(1.08) saturate(1.08);transform:scale(1.012)}
+  62% {opacity:.74;filter:brightness(.97) saturate(1);transform:scale(.995)}
+  100% {opacity:.96;filter:brightness(1.13) saturate(1.12);transform:scale(1.018)}
+}
+@keyframes fireplace-pulse {
+  from {box-shadow:0 0 20px rgba(255,121,38,.3),inset 0 0 14px rgba(255,152,57,.16)}
+  to {box-shadow:0 0 39px rgba(255,139,49,.62),inset 0 0 26px rgba(255,181,79,.32)}
+}
+@keyframes flame-dance-a {
+  from {transform:translateY(2px) scale(.92,.94) rotate(-3deg);opacity:.83}
+  to {transform:translateY(-3px) scale(1.08,1.12) rotate(4deg);opacity:1}
+}
+@keyframes flame-dance-b {
+  from {transform:translateY(-1px) scale(1.04,.91) rotate(4deg);opacity:.9}
+  to {transform:translateY(2px) scale(.91,1.1) rotate(-5deg);opacity:1}
+}
+@keyframes flame-dance-c {
+  from {transform:translateY(2px) scale(.9,1) rotate(-4deg);opacity:.82}
+  to {transform:translateY(-2px) scale(1.12,1.08) rotate(5deg);opacity:1}
+}
+
+/* Il movimento della luce è più delicato sui dispositivi piccoli. */
+@media(max-width:760px) {
+  .room-wall::after {
+    width:82%;
+    height:58%;
+    right:-12%;
+    bottom:-2%;
+    filter:blur(12px);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .room-wall::after,
+  .room-glow,
+  .fireplace .firebox,
+  .fireplace .flame-a,
+  .fireplace .flame-b,
+  .fireplace .flame-c {
+    animation:none !important;
+  }
+}
+
+
+/* =========================================================
+   LUCE CAMINO AMBRA — bagliore intenso giallo/oro e arancio.
+   Niente effetto tramonto: la luce è concentrata sul camino e
+   illumina le assi vicine come un fuoco acceso in una baita.
+   ========================================================= */
+
+/* Alone principale: giallo miele vicino alla fiamma, arancio caldo più lontano. */
+.room-wall::after {
+  right:-7% !important;
+  bottom:-5% !important;
+  width:min(78%,900px) !important;
+  height:88% !important;
+  opacity:.96 !important;
+  background:
+    radial-gradient(ellipse at 87% 83%,
+      rgba(255,249,199,.82) 0%,
+      rgba(255,220,133,.72) 9%,
+      rgba(255,177,76,.58) 23%,
+      rgba(255,132,42,.36) 43%,
+      rgba(230,103,34,.16) 61%,
+      transparent 78%) !important;
+  filter:blur(19px) saturate(1.35) !important;
+  mix-blend-mode:screen !important;
+  animation:firelight-wall-amber 2.25s ease-in-out infinite alternate !important;
+}
+
+/* Bagliore sul pavimento e sulle pareti: luce localizzata nell'angolo del camino. */
+.room-glow {
+  inset:auto -5% 48px auto !important;
+  width:76% !important;
+  height:78% !important;
+  background:
+    radial-gradient(ellipse at 87% 88%,
+      rgba(255,250,202,.42) 0%,
+      rgba(255,205,112,.43) 13%,
+      rgba(255,153,58,.34) 31%,
+      rgba(255,119,38,.18) 49%,
+      transparent 72%) !important;
+  mix-blend-mode:screen !important;
+  opacity:1 !important;
+  filter:blur(5px) saturate(1.25) !important;
+  animation:room-glow-amber 1.9s ease-in-out infinite alternate !important;
+  transform-origin:90% 92% !important;
+}
+
+/* Il focolare emette un nucleo più luminoso, giallo oro. */
+.firebox {
+  background:
+    radial-gradient(ellipse at 50% 88%,
+      #fff4a8 0%,
+      #ffd05c 16%,
+      #ff9a32 39%,
+      #a94725 67%,
+      #281b16 100%) !important;
+  box-shadow:
+    0 0 24px rgba(255,170,54,.78),
+    0 0 58px rgba(255,132,35,.48),
+    0 0 100px rgba(255,184,74,.25),
+    inset 0 0 28px rgba(255,210,105,.42) !important;
+}
+.flame {
+  background:linear-gradient(180deg,#fffbd0 0%,#ffe47a 25%,#ffae3d 58%,#ed5c25 100%) !important;
+  filter:drop-shadow(0 0 8px rgba(255,196,75,.9))
+         drop-shadow(0 0 20px rgba(255,128,35,.62)) !important;
+}
+
+/* La luce pulsa con variazioni più evidenti, ma resta morbida e naturale. */
+@keyframes firelight-wall-amber {
+  0% {
+    opacity:.7;
+    transform:scale(.91) translate(1.4%,1%);
+    filter:blur(23px) saturate(1.18);
+  }
+  38% {
+    opacity:1;
+    transform:scale(1.04) translate(-.5%,-.6%);
+    filter:blur(17px) saturate(1.42);
+  }
+  72% {
+    opacity:.82;
+    transform:scale(.97) translate(.7%,.3%);
+    filter:blur(21px) saturate(1.25);
+  }
+  100% {
+    opacity:1;
+    transform:scale(1.08) translate(-1%,-1%);
+    filter:blur(16px) saturate(1.5);
+  }
+}
+@keyframes room-glow-amber {
+  0% {opacity:.68;transform:scale(.94);filter:blur(7px) saturate(1.1)}
+  30% {opacity:1;transform:scale(1.035);filter:blur(4px) saturate(1.38)}
+  63% {opacity:.78;transform:scale(.97);filter:blur(6px) saturate(1.18)}
+  100% {opacity:1;transform:scale(1.055);filter:blur(3px) saturate(1.45)}
+}
+
+/* Il legno vicino al camino riceve riflessi color miele, non rossi o rosati. */
+.room-wall {
+  background-image:
+    radial-gradient(ellipse at 88% 78%,rgba(255,207,111,.34),transparent 42%),
+    radial-gradient(ellipse at 76% 88%,rgba(255,169,72,.22),transparent 53%),
+    repeating-linear-gradient(2deg,transparent 0 17px,rgba(255,218,170,.055) 18px,transparent 20px 37px),
+    repeating-linear-gradient(-1deg,transparent 0 63px,rgba(34,17,10,.26) 64px 67px,rgba(255,220,178,.12) 68px 70px,transparent 71px 132px),
+    repeating-linear-gradient(90deg,transparent 0 238px,rgba(35,18,11,.22) 239px 242px,rgba(255,218,176,.08) 243px 244px,transparent 245px 475px),
+    linear-gradient(90deg,#503323 0%,#70482f 17%,#5e3b27 34%,#805638 52%,#62402b 69%,#795033 86%,#4d3022 100%) !important;
+}
+
+@media(max-width:760px) {
+  .room-wall::after {
+    width:96% !important;
+    height:68% !important;
+    right:-16% !important;
+    bottom:-2% !important;
+    filter:blur(15px) saturate(1.3) !important;
+  }
+  .room-glow {
+    width:94% !important;
+    height:65% !important;
+    right:-10% !important;
+    bottom:34px !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .room-wall::after,.room-glow {animation:none !important}
+}
+
+
+/* REGOLAZIONE LUCE CAMINO — arancio caldo, più ampia e meno sfumata. */
+.room-wall::after {
+  right:-2% !important;
+  bottom:-3% !important;
+  width:min(94%,1120px) !important;
+  height:96% !important;
+  opacity:.88 !important;
+  transform-origin:86% 88% !important;
+  background:
+    radial-gradient(ellipse 42% 42% at 86% 78%,
+      rgba(255,126,49,.46) 0%,
+      rgba(246,104,39,.38) 34%,
+      rgba(221,82,35,.23) 62%,
+      transparent 100%),
+    radial-gradient(ellipse 68% 58% at 72% 82%,
+      rgba(238,105,43,.27) 0%,
+      rgba(207,78,35,.19) 48%,
+      transparent 100%),
+    radial-gradient(ellipse 82% 70% at 52% 92%,
+      rgba(202,86,40,.14) 0%,
+      transparent 100%) !important;
+  filter:blur(5px) saturate(1.12) !important;
+  mix-blend-mode:screen !important;
+  animation:firelight-wall-orange 3.2s ease-in-out infinite alternate !important;
+}
+
+.room-glow {
+  inset:auto 0 64px !important;
+  height:430px !important;
+  background:
+    radial-gradient(ellipse 48% 48% at 87% 90%,
+      rgba(255,119,43,.28) 0%,
+      rgba(237,91,36,.2) 46%,
+      transparent 100%),
+    radial-gradient(ellipse 78% 64% at 70% 100%,
+      rgba(216,83,37,.16) 0%,
+      transparent 100%) !important;
+  filter:blur(3px) saturate(1.08) !important;
+  mix-blend-mode:screen !important;
+  opacity:.95 !important;
+  animation:firelight-room-orange 2.6s ease-in-out infinite alternate !important;
+}
+
+@keyframes firelight-wall-orange {
+  0% { opacity:.72; transform:scale(.98) translate(0,0); }
+  45% { opacity:.9; transform:scale(1.015) translate(-.5%,-.4%); }
+  100% { opacity:.8; transform:scale(1.035) translate(-1%,-.8%); }
+}
+@keyframes firelight-room-orange {
+  0% { opacity:.78; filter:blur(4px) saturate(1.02); }
+  50% { opacity:1; filter:blur(2px) saturate(1.16); }
+  100% { opacity:.84; filter:blur(3px) saturate(1.08); }
+}
+
+@media(max-width:760px) {
+  .room-wall::after {
+    right:-8% !important;
+    bottom:-2% !important;
+    width:108% !important;
+    height:82% !important;
+    filter:blur(5px) saturate(1.12) !important;
+  }
+  .room-glow {
+    height:360px !important;
+    inset:auto 0 36px !important;
+  }
+}
+
+
+/* =========================================================
+   CARTA REGALO E FIOCCHI — colori pieni, motivi delicati,
+   finitura opaca/satinata con riflessi appena accennati.
+   ========================================================= */
+
+/* Carta: mantiene i colori della palette, senza patina bianca lucida. */
+.gift {
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.035),transparent 42%,rgba(0,0,0,.10)),
+    linear-gradient(135deg,var(--gift-a),var(--gift-b)) !important;
+  border:1px solid rgba(39,20,14,.32) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,239,210,.10),
+    inset 0 -5px 9px rgba(30,14,10,.16),
+    0 7px 12px rgba(0,0,0,.30) !important;
+}
+
+/* Motivi stampati sulla carta: presenti ma non invadenti. */
+.gift .pattern {
+  opacity:.22 !important;
+  mix-blend-mode:soft-light;
+}
+.gift.texture-damasco .pattern {
+  background-image:
+    radial-gradient(ellipse at 50% 50%,transparent 0 24%,rgba(255,239,205,.72) 27% 29%,transparent 32%),
+    radial-gradient(circle,rgba(255,239,205,.5) 1px,transparent 2px) !important;
+  background-size:34px 34px,17px 17px !important;
+}
+.gift.texture-stelle .pattern {
+  background-image:
+    radial-gradient(circle,rgba(255,238,197,.8) 1px,transparent 2px),
+    radial-gradient(circle,rgba(255,221,157,.65) 1.5px,transparent 2.5px) !important;
+  background-size:24px 24px,39px 39px !important;
+}
+.gift.texture-righe .pattern {
+  background-image:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,237,199,.34) 11px 12px,transparent 13px 22px) !important;
+}
+.gift.texture-pois .pattern {
+  background-image:radial-gradient(circle at 5px 5px,rgba(255,239,205,.72) 1.2px,transparent 2px) !important;
+  background-size:17px 17px !important;
+}
+.gift.texture-rami .pattern {
+  background-image:
+    repeating-linear-gradient(125deg,transparent 0 13px,rgba(255,232,190,.34) 14px 15px,transparent 16px 27px),
+    radial-gradient(ellipse at 20% 30%,rgba(255,232,190,.4) 0 2px,transparent 3px) !important;
+}
+.gift.texture-losanghe .pattern {
+  background-image:repeating-linear-gradient(45deg,transparent 0 11px,rgba(255,239,205,.36) 12px 13px,transparent 14px 23px),repeating-linear-gradient(-45deg,transparent 0 11px,rgba(255,239,205,.25) 12px 13px,transparent 14px 23px) !important;
+}
+.gift.texture-neve .pattern {
+  background-image:
+    radial-gradient(circle at 5px 5px,rgba(255,246,225,.75) 1px,transparent 2px),
+    radial-gradient(circle at 15px 15px,rgba(255,226,177,.58) 1.4px,transparent 2.5px) !important;
+  background-size:25px 25px !important;
+}
+.gift.texture-tartan .pattern {
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,232,190,.36) 11px 12px,transparent 13px 22px),
+    repeating-linear-gradient(90deg,transparent 0 10px,rgba(42,22,17,.22) 11px 12px,transparent 13px 22px) !important;
+}
+
+/* Coperchio coordinato al corpo: niente grandi riflessi bianchi. */
+.gift .gift-lid {
+  border:1px solid rgba(45,24,16,.34) !important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.045),transparent 48%,rgba(0,0,0,.12)),
+    linear-gradient(135deg,var(--gift-a),var(--gift-b)) !important;
+  box-shadow:
+    0 5px 8px rgba(0,0,0,.34),
+    inset 0 1px 2px rgba(255,241,213,.12),
+    inset 0 -3px 6px rgba(32,15,10,.15) !important;
+}
+.gift .gift-lid::before,
+.gift .gift-lid::after {
+  border-color:rgba(255,235,197,.20) !important;
+  background:none !important;
+  box-shadow:none !important;
+}
+
+/* Nastri in tessuto: colore deciso e appena satinato. */
+.gift .box-ribbon-v,.gift .box-ribbon-h,
+.gift .lid-ribbon-v,.gift .lid-ribbon-h {
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--gift-ribbon) 72%,#3b2118) 0%,
+    var(--gift-ribbon) 38%,
+    color-mix(in srgb,var(--gift-ribbon) 88%,#fff0cf) 52%,
+    var(--gift-ribbon) 68%,
+    color-mix(in srgb,var(--gift-ribbon) 70%,#3b2118) 100%) !important;
+  box-shadow:0 1px 3px rgba(0,0,0,.22) !important;
+}
+
+/* Fiocchi più pieni: anelli in raso, nodo centrale e ombra morbida. */
+.gift .lid-bow {
+  width:54px !important;
+  height:31px !important;
+  background:radial-gradient(ellipse at 50% 51%,
+    color-mix(in srgb,var(--gift-ribbon) 88%,#fff0cb) 0 18%,
+    var(--gift-ribbon) 20% 32%,
+    transparent 35%) !important;
+  border-radius:50% !important;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.38)) !important;
+}
+.gift .lid-bow::before,
+.gift .lid-bow::after {
+  top:5px !important;
+  width:23px !important;
+  height:17px !important;
+  border:4px solid color-mix(in srgb,var(--gift-ribbon) 88%,#4a2b1d) !important;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--gift-ribbon) 88%,#fff0d0),
+    var(--gift-ribbon) 48%,
+    color-mix(in srgb,var(--gift-ribbon) 68%,#4b291b)) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,245,220,.25),
+    inset 0 -2px 3px rgba(45,22,13,.16) !important;
+  border-radius:88% 18% 82% 20% !important;
+}
+.gift .lid-bow::before {left:3px !important;transform:rotate(31deg) !important}
+.gift .lid-bow::after {right:3px !important;transform:scaleX(-1) rotate(31deg) !important}
+
+/* Varianti di fiocco: champagne, rubino, abete, rame, blu, prugna e oro. */
+.gift.bow-style-1 {--gift-ribbon:#e4c47f}
+.gift.bow-style-2 {--gift-ribbon:#c94c58}
+.gift.bow-style-3 {--gift-ribbon:#9eb477}
+.gift.bow-style-4 {--gift-ribbon:#c77a4b}
+.gift.bow-style-5 {--gift-ribbon:#7f9fc4}
+.gift.bow-style-6 {--gift-ribbon:#a88ab9}
+.gift.bow-style-7 {--gift-ribbon:#d7a64e}
+
+@media(max-width:760px) {
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(.92) !important}
+}
+
+
+/* =========================================================
+   DETTAGLI NATALIZI E PROFONDITÀ — carta da regalo classica,
+   vischio decorativo e volumi tridimensionali.
+   ========================================================= */
+
+/* Motivi tradizionali: fiocchi di neve, agrifoglio, alberelli,
+   bastoncini di zucchero e piccoli motivi geometrici. */
+.gift.texture-damasco .pattern {
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 0 20%,rgba(255,239,205,.7) 22% 24%,transparent 27%),
+    radial-gradient(circle at 50% 50%,rgba(255,239,205,.55) 0 1.2px,transparent 2px) !important;
+  background-size:34px 34px,17px 17px !important;
+}
+.gift.texture-stelle .pattern {
+  background-image:
+    radial-gradient(circle at 50% 50%,rgba(255,241,207,.82) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 50% 50%,transparent 0 5px,rgba(255,232,185,.48) 5.5px 6.5px,transparent 7px) !important;
+  background-size:26px 26px,39px 39px !important;
+}
+.gift.texture-righe .pattern {
+  background-image:
+    repeating-linear-gradient(58deg,transparent 0 9px,rgba(255,241,212,.45) 10px 12px,transparent 13px 22px),
+    repeating-linear-gradient(-58deg,transparent 0 18px,rgba(40,20,17,.16) 19px 20px,transparent 21px 31px) !important;
+}
+.gift.texture-pois .pattern {
+  background-image:
+    radial-gradient(circle,rgba(255,240,205,.82) 1.4px,transparent 2px),
+    radial-gradient(circle,rgba(255,221,167,.5) 1px,transparent 1.8px) !important;
+  background-size:18px 18px,29px 29px !important;
+  background-position:0 0,9px 9px !important;
+}
+.gift.texture-rami .pattern {
+  background-image:
+    radial-gradient(ellipse 4px 9px at 10px 10px,rgba(255,237,201,.65) 0 65%,transparent 70%),
+    radial-gradient(ellipse 4px 9px at 20px 20px,rgba(255,237,201,.55) 0 65%,transparent 70%),
+    repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,237,201,.25) 15px 16px,transparent 17px 29px) !important;
+  background-size:30px 30px,30px 30px,100% 100% !important;
+}
+.gift.texture-losanghe .pattern {
+  background-image:
+    repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,238,202,.45) 11px 12px,transparent 13px 22px),
+    repeating-linear-gradient(-45deg,transparent 0 10px,rgba(255,238,202,.35) 11px 12px,transparent 13px 22px) !important;
+}
+.gift.texture-neve .pattern {
+  background-image:
+    radial-gradient(circle at 7px 7px,rgba(255,247,226,.85) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 17px 17px,rgba(255,229,183,.68) 0 1.6px,transparent 2.4px),
+    radial-gradient(circle at 12px 12px,transparent 0 4px,rgba(255,244,218,.35) 4.5px 5px,transparent 5.5px) !important;
+  background-size:28px 28px !important;
+}
+.gift.texture-tartan .pattern {
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 12px,rgba(255,238,205,.4) 13px 15px,transparent 16px 27px),
+    repeating-linear-gradient(90deg,transparent 0 12px,rgba(255,238,205,.32) 13px 15px,transparent 16px 27px),
+    repeating-linear-gradient(45deg,transparent 0 21px,rgba(36,20,16,.16) 22px 24px,transparent 25px 42px) !important;
+}
+
+/* Volume del pacco: bordi laterali, ombra di contatto e luce superiore discreta. */
+.gift {
+  transform:perspective(850px) rotateX(2deg) translateZ(0);
+  transform-style:preserve-3d;
+  box-shadow:
+    inset 0 1px 0 rgba(255,242,216,.20),
+    inset 1px 0 0 rgba(255,240,210,.08),
+    inset -3px -4px 7px rgba(32,14,9,.17),
+    0 2px 0 rgba(45,22,15,.55),
+    0 8px 12px rgba(0,0,0,.32) !important;
+}
+.gift::before {
+  inset:4px !important;
+  border:1px solid rgba(255,236,198,.25) !important;
+  box-shadow:inset 0 1px 2px rgba(255,246,224,.08),inset 0 -3px 6px rgba(30,14,9,.12) !important;
+}
+.gift::after {
+  content:"" !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 30% 70%,rgba(0,0,0,.10)) !important;
+  opacity:1 !important;
+}
+
+/* Coperchio spesso: bordo superiore, fianco frontale e ombra propria. */
+.gift .gift-lid {
+  height:44% !important;
+  inset:-5px -4px auto !important;
+  border:1px solid rgba(42,21,14,.55) !important;
+  border-bottom:3px solid rgba(49,23,16,.48) !important;
+  border-radius:9px 9px 6px 6px !important;
+  transform-origin:78% 58% !important;
+  transform:translateZ(8px);
+  box-shadow:
+    0 9px 10px rgba(0,0,0,.38),
+    0 3px 0 rgba(48,22,14,.62),
+    inset 0 2px 0 rgba(255,245,222,.18),
+    inset 0 -4px 5px rgba(37,16,10,.18),
+    inset 2px 0 3px rgba(255,236,204,.08) !important;
+}
+.gift .gift-lid::before {
+  content:"" !important;
+  position:absolute !important;
+  inset:4px !important;
+  border:1px solid rgba(255,239,207,.22) !important;
+  border-radius:5px !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),transparent 48%,rgba(0,0,0,.08)) !important;
+  box-shadow:inset 0 1px 2px rgba(255,244,221,.10) !important;
+  pointer-events:none;
+}
+.gift .gift-lid::after {
+  content:"" !important;
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:-3px !important;
+  top:auto !important;
+  height:17% !important;
+  border:0 !important;
+  border-radius:0 0 5px 5px !important;
+  background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(25,11,8,.22)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,236,204,.12) !important;
+  pointer-events:none;
+}
+.gift.opened .gift-lid {
+  transform:translate(78%,-42%) rotate(31deg) translateZ(10px) !important;
+}
+
+/* Nastri con spessore leggero e ombra portata. */
+.gift .box-ribbon-v,.gift .box-ribbon-h,
+.gift .lid-ribbon-v,.gift .lid-ribbon-h {
+  box-shadow:
+    0 1px 3px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,245,220,.22),
+    inset 0 -1px 1px rgba(48,25,15,.18) !important;
+}
+.gift .lid-ribbon-v,.gift .lid-ribbon-h {
+  z-index:4 !important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.2));
+}
+
+/* Fiocco tridimensionale: anelli bombati, pieghe scure e nodo in rilievo. */
+.gift .lid-bow {
+  width:58px !important;
+  height:34px !important;
+  z-index:7 !important;
+  border-radius:50% !important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,244,215,.85) 0 12%,var(--gift-ribbon) 14% 25%,rgba(67,35,20,.32) 29%,transparent 34%) !important;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.42)) !important;
+}
+.gift .lid-bow::before,.gift .lid-bow::after {
+  top:4px !important;
+  width:25px !important;
+  height:19px !important;
+  border:4px solid color-mix(in srgb,var(--gift-ribbon) 78%,#4a281b) !important;
+  border-radius:88% 18% 82% 20% !important;
+  background:
+    radial-gradient(ellipse at 35% 25%,rgba(255,249,228,.58),transparent 38%),
+    linear-gradient(145deg,
+      color-mix(in srgb,var(--gift-ribbon) 86%,#fff0cf) 0%,
+      var(--gift-ribbon) 42%,
+      color-mix(in srgb,var(--gift-ribbon) 66%,#4a2618) 100%) !important;
+  box-shadow:
+    inset 2px 2px 3px rgba(255,247,222,.28),
+    inset -2px -3px 4px rgba(45,20,12,.26),
+    0 2px 2px rgba(0,0,0,.22) !important;
+}
+.gift .lid-bow::before {
+  left:1px !important;
+  transform:rotate(31deg) perspective(40px) rotateY(13deg) !important;
+}
+.gift .lid-bow::after {
+  right:1px !important;
+  transform:scaleX(-1) rotate(31deg) perspective(40px) rotateY(13deg) !important;
+}
+
+/* Vischio appeso alla parete: foglie verdi in rilievo e bacche rosse. */
+.mistletoe {
+  position:absolute;
+  z-index:3;
+  width:92px;
+  height:62px;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.42));
+}
+.mistletoe i {
+  position:absolute;
+  width:29px;
+  height:12px;
+  border-radius:100% 8% 100% 8%;
+  background:linear-gradient(155deg,#78965a 0%,#3f663d 48%,#25452d 100%);
+  border:1px solid rgba(194,204,143,.25);
+  box-shadow:inset 1px 1px 2px rgba(235,239,190,.22),inset -2px -2px 3px rgba(14,35,21,.35);
+  transform-origin:90% 50%;
+}
+.mistletoe i:nth-child(1){left:8px;top:24px;transform:rotate(24deg)}
+.mistletoe i:nth-child(2){left:23px;top:10px;transform:rotate(-30deg) scaleX(-1)}
+.mistletoe i:nth-child(3){left:38px;top:25px;transform:rotate(8deg)}
+.mistletoe i:nth-child(4){left:51px;top:9px;transform:rotate(-38deg) scaleX(-1)}
+.mistletoe i:nth-child(5){left:61px;top:27px;transform:rotate(22deg)}
+.mistletoe b {
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#ffd1b4 0 10%,#c94b43 34%,#762b2c 100%);
+  box-shadow:0 1px 3px rgba(0,0,0,.42),inset -1px -1px 2px rgba(70,18,18,.35);
+}
+.mistletoe b:nth-of-type(1){left:38px;top:32px}
+.mistletoe b:nth-of-type(2){left:47px;top:37px;width:7px;height:7px}
+.mistletoe b:nth-of-type(3){left:32px;top:40px;width:7px;height:7px}
+.mistletoe-left{left:18%;top:19%;transform:rotate(-18deg) scale(1.05)}
+.mistletoe-center{left:48%;top:13%;transform:rotate(13deg) scale(.78)}
+.mistletoe-right{right:12%;top:27%;transform:rotate(24deg) scale(.92)}
+
+@media(max-width:760px) {
+  .mistletoe-left{left:3%;top:17%;transform:rotate(-18deg) scale(.76)}
+  .mistletoe-center{left:40%;top:12%;transform:rotate(13deg) scale(.62)}
+  .mistletoe-right{right:2%;top:25%;transform:rotate(24deg) scale(.68)}
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(.82) !important}
+  .gift .gift-lid {height:43% !important}
+}
+
+
+/* =========================================================
+   NATALE TOTALE — decorazioni della baita, carta tradizionale
+   e fiocchi regalo con volume e dettagli da confezione premium.
+   ========================================================= */
+
+/* Due festoni di abete: più pieni, con bacche e lucine calde. */
+.garland {
+  height:76px !important;
+  border-top:5px solid #244c36 !important;
+  border-radius:0 0 52% 52% !important;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.42));
+}
+.garland::before,.garland::after {
+  width:9px !important;height:9px !important;
+  background:radial-gradient(circle at 30% 25%,#fff0bd 0 12%,#e9b957 40%,#9b5b2b 100%) !important;
+  box-shadow:0 0 8px 3px rgba(255,196,105,.34),0 0 18px rgba(255,172,78,.25) !important;
+}
+.garland i {
+  width:8px !important;height:13px !important;
+  background:radial-gradient(circle at 30% 22%,#ffd6c4 0 10%,#c33f42 38%,#70232c 100%) !important;
+  box-shadow:0 2px 3px rgba(0,0,0,.35),0 0 9px rgba(220,70,55,.35) !important;
+}
+.garland-two {
+  left:auto !important;right:4% !important;top:2px !important;
+  width:42% !important;height:54px !important;
+  transform:rotate(-2deg) scaleX(-1) !important;
+  border-top-color:#315b3c !important;
+}
+.garland-two i:nth-child(odd) {background:radial-gradient(circle at 30% 25%,#fff0c4,#d6a64c 48%,#80552d) !important}
+.garland-two i:nth-child(even) {background:radial-gradient(circle at 30% 25%,#ffd6c4,#bd3d43 48%,#6f202b) !important}
+
+/* Lucine sospese lungo il festone: piccole e calde, non invadenti. */
+.garland-two { 
+  background:
+    radial-gradient(circle at 10% 27px,rgba(255,203,111,.95) 0 2px,transparent 4px),
+    radial-gradient(circle at 28% 42px,rgba(255,191,91,.9) 0 2px,transparent 4px),
+    radial-gradient(circle at 48% 49px,rgba(255,211,132,.95) 0 2px,transparent 4px),
+    radial-gradient(circle at 68% 42px,rgba(255,184,87,.9) 0 2px,transparent 4px),
+    radial-gradient(circle at 88% 25px,rgba(255,210,130,.95) 0 2px,transparent 4px);
+}
+
+/* Vischio fissato alle pareti e ai montanti, mai sopra i pacchi. */
+.mistletoe {
+  z-index:3 !important;
+  transform-origin:center;
+}
+.mistletoe-left {left:1.2% !important;top:31% !important;transform:rotate(-26deg) scale(1.05) !important}
+.mistletoe-right {right:1.2% !important;top:34% !important;transform:rotate(22deg) scale(1.02) !important}
+.mistletoe-low {left:3.5% !important;bottom:15% !important;top:auto !important;transform:rotate(17deg) scale(.88) !important}
+.mistletoe i {
+  width:34px !important;height:14px !important;
+  background:
+    linear-gradient(155deg,rgba(226,235,180,.32),transparent 30%),
+    linear-gradient(145deg,#77975a 0%,#456e3f 45%,#203f2b 100%) !important;
+  border:1px solid rgba(198,213,147,.34) !important;
+  box-shadow:inset 2px 1px 3px rgba(236,241,192,.25),inset -3px -3px 4px rgba(12,31,18,.4),0 2px 3px rgba(0,0,0,.2) !important;
+}
+.mistletoe b {
+  width:9px !important;height:9px !important;
+  background:radial-gradient(circle at 28% 22%,#ffe4cf 0 10%,#d94c43 34%,#76232c 100%) !important;
+  box-shadow:0 1px 4px rgba(0,0,0,.48),inset -2px -2px 3px rgba(68,12,16,.35) !important;
+}
+
+/* Corona appesa alla parete, con foglie d'abete e bacche. */
+.wall-wreath {
+  position:absolute;z-index:3;left:45%;top:7%;
+  width:74px;height:74px;border-radius:50%;
+  border:10px dotted #315b39;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 47%,rgba(24,56,35,.95) 49% 58%,transparent 61%),
+    conic-gradient(from 12deg,#24472f,#567744,#1f422d,#63834c,#24472f);
+  box-shadow:0 5px 12px rgba(0,0,0,.45),inset 0 0 0 3px rgba(191,169,102,.2);
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));
+}
+.wall-wreath::before,.wall-wreath::after {
+  content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#ffe1c9,#c83e3d 48%,#70242a);
+  box-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.wall-wreath::before {left:13px;top:17px}
+.wall-wreath::after {right:13px;bottom:16px}
+.wall-wreath i {
+  position:absolute;left:26px;bottom:-13px;width:22px;height:17px;
+  background:linear-gradient(145deg,#c74442,#81242d);
+  clip-path:polygon(0 0,50% 28%,100% 0,82% 100%,50% 72%,18% 100%);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));
+}
+.wall-wreath b {
+  position:absolute;inset:23px 0 auto;text-align:center;
+  color:#e7c879;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+
+/* Calze appese vicino al camino. */
+.stocking {
+  position:absolute;z-index:3;right:18%;top:23%;
+  width:23px;height:42px;border-radius:5px 5px 9px 9px;
+  background:linear-gradient(90deg,#6e1f2c,#b83c43 45%,#7d2530);
+  box-shadow:inset -4px 0 5px rgba(0,0,0,.22),0 4px 6px rgba(0,0,0,.32);
+  transform:rotate(7deg);
+}
+.stocking::before {
+  content:"";position:absolute;top:-3px;left:-3px;width:29px;height:9px;
+  border-radius:3px;background:linear-gradient(180deg,#fff1d7,#d7c6a5);
+  box-shadow:0 2px 3px rgba(0,0,0,.25);
+}
+.stocking::after {
+  content:"";position:absolute;right:-8px;bottom:-1px;width:18px;height:17px;
+  border-radius:2px 4px 10px 4px;background:inherit;
+  box-shadow:inset -3px -2px 4px rgba(0,0,0,.2);
+}
+.stocking-two {right:13.5%;top:25%;transform:rotate(-8deg) scale(.82);background:linear-gradient(90deg,#244b39,#477c50 48%,#244b39)}
+.stocking-two::before {background:linear-gradient(180deg,#f3e7cf,#bda77f)}
+
+/* Le texture dei regali diventano carte natalizie riconoscibili. */
+.gift .pattern {opacity:.34 !important}
+.gift.texture-damasco .pattern {
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 0 20%,rgba(255,240,205,.76) 22% 24%,transparent 27%),
+    radial-gradient(circle at 50% 50%,rgba(255,240,205,.65) 0 1.3px,transparent 2px),
+    radial-gradient(circle at 0 0,rgba(255,240,205,.45) 0 1px,transparent 2px) !important;
+  background-size:34px 34px,17px 17px,34px 34px !important;
+}
+.gift.texture-stelle .pattern {
+  background-image:
+    radial-gradient(circle at 50% 50%,rgba(255,241,207,.9) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 50% 50%,transparent 0 5px,rgba(255,232,185,.58) 5.5px 6.5px,transparent 7px),
+    radial-gradient(circle at 50% 50%,rgba(255,214,140,.8) 0 1.5px,transparent 2.5px) !important;
+  background-size:26px 26px,39px 39px,52px 52px !important;
+}
+.gift.texture-righe .pattern {
+  background-image:
+    repeating-linear-gradient(58deg,transparent 0 8px,rgba(255,244,218,.65) 9px 12px,transparent 13px 22px),
+    repeating-linear-gradient(-58deg,transparent 0 18px,rgba(55,20,20,.17) 19px 21px,transparent 22px 32px) !important;
+}
+.gift.texture-pois .pattern {
+  background-image:
+    radial-gradient(circle,rgba(255,242,212,.92) 1.6px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,214,148,.85) 1.2px,transparent 2px) !important;
+  background-size:18px 18px,31px 31px !important;background-position:0 0,9px 9px !important;
+}
+.gift.texture-rami .pattern {
+  background-image:
+    radial-gradient(ellipse 4px 10px at 10px 10px,rgba(231,241,194,.75) 0 65%,transparent 70%),
+    radial-gradient(ellipse 4px 10px at 20px 20px,rgba(231,241,194,.66) 0 65%,transparent 70%),
+    radial-gradient(circle at 15px 15px,#bd3d3b 0 2px,transparent 2.8px) !important;
+  background-size:30px 30px !important;
+}
+.gift.texture-losanghe .pattern {
+  background-image:
+    repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,239,205,.58) 11px 12px,transparent 13px 22px),
+    repeating-linear-gradient(-45deg,transparent 0 10px,rgba(255,239,205,.45) 11px 12px,transparent 13px 22px) !important;
+}
+.gift.texture-neve .pattern {
+  background-image:
+    radial-gradient(circle at 7px 7px,rgba(255,249,230,.95) 0 1.3px,transparent 2px),
+    radial-gradient(circle at 17px 17px,rgba(255,227,180,.8) 0 1.8px,transparent 2.5px),
+    radial-gradient(circle at 12px 12px,transparent 0 4px,rgba(255,244,218,.58) 4.5px 5.2px,transparent 5.8px) !important;
+  background-size:28px 28px !important;
+}
+.gift.texture-tartan .pattern {
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,240,211,.62) 11px 14px,transparent 15px 27px),
+    repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,240,211,.5) 11px 14px,transparent 15px 27px),
+    repeating-linear-gradient(45deg,transparent 0 20px,rgba(46,20,18,.22) 21px 23px,transparent 24px 41px) !important;
+}
+
+/* Palette stagionale: rubino, verde abete, oro, avorio, blu notte e prugna. */
+.gift:nth-child(8n+1) {--gift-a:#b84343;--gift-b:#70252d}
+.gift:nth-child(8n+2) {--gift-a:#4e865b;--gift-b:#244b37}
+.gift:nth-child(8n+3) {--gift-a:#d2a34f;--gift-b:#81502a}
+.gift:nth-child(8n+4) {--gift-a:#315d7b;--gift-b:#1b344d}
+.gift:nth-child(8n+5) {--gift-a:#e0cba5;--gift-b:#96764e}
+.gift:nth-child(8n+6) {--gift-a:#a64e68;--gift-b:#61283f}
+.gift:nth-child(8n+7) {--gift-a:#71874a;--gift-b:#384d2b}
+.gift:nth-child(8n) {--gift-a:#9a693e;--gift-b:#593923}
+
+/* Nastri più ricchi, con una cucitura sottile sui bordi. */
+.gift .box-ribbon-v,.gift .box-ribbon-h,
+.gift .lid-ribbon-v,.gift .lid-ribbon-h {
+  background:
+    linear-gradient(90deg,rgba(39,20,12,.26),var(--gift-ribbon) 20%,color-mix(in srgb,var(--gift-ribbon) 88%,#fff3d4) 50%,var(--gift-ribbon) 78%,rgba(39,20,12,.24)) !important;
+  box-shadow:0 2px 4px rgba(0,0,0,.32),inset 1px 0 rgba(255,248,225,.28),inset -1px 0 rgba(50,22,12,.2) !important;
+}
+.gift .lid-ribbon-h {background:linear-gradient(180deg,rgba(39,20,12,.24),var(--gift-ribbon) 20%,color-mix(in srgb,var(--gift-ribbon) 88%,#fff3d4) 50%,var(--gift-ribbon) 78%,rgba(39,20,12,.24)) !important}
+
+/* Fiocchi: anelli satinati, nodo bombato e due code a punta. */
+.gift .lid-bow {
+  width:64px !important;height:39px !important;z-index:8 !important;
+  background:
+    radial-gradient(ellipse at 50% 48%,#fff0c7 0 9%,var(--gift-ribbon) 11% 22%,#76502c 24% 29%,transparent 32%),
+    linear-gradient(150deg,transparent 0 35%,rgba(0,0,0,.18) 36% 38%,transparent 39%),
+    linear-gradient(30deg,transparent 0 62%,rgba(0,0,0,.16) 63% 65%,transparent 66%) !important;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.48)) !important;
+}
+.gift .lid-bow::before,.gift .lid-bow::after {
+  top:4px !important;width:27px !important;height:21px !important;
+  border:4px solid color-mix(in srgb,var(--gift-ribbon) 75%,#43251a) !important;
+  border-radius:90% 16% 88% 18% !important;
+  background:
+    radial-gradient(ellipse at 31% 23%,rgba(255,249,224,.8),transparent 35%),
+    linear-gradient(145deg,color-mix(in srgb,var(--gift-ribbon) 90%,#fff1d2),var(--gift-ribbon) 48%,color-mix(in srgb,var(--gift-ribbon) 65%,#422116)) !important;
+  box-shadow:inset 2px 2px 4px rgba(255,248,222,.35),inset -3px -3px 5px rgba(44,18,12,.3),0 2px 3px rgba(0,0,0,.28) !important;
+}
+.gift .lid-bow::before {left:1px !important;transform:rotate(34deg) perspective(50px) rotateY(18deg) !important}
+.gift .lid-bow::after {right:1px !important;transform:scaleX(-1) rotate(34deg) perspective(50px) rotateY(18deg) !important}
+
+/* Fiocchi più diversi tra loro: piega e inclinazione cambiano per stile. */
+.gift.bow-style-2 .lid-bow {transform:translate(-50%,-50%) rotate(-9deg) scale(1.08) !important}
+.gift.bow-style-3 .lid-bow {transform:translate(-50%,-50%) rotate(7deg) scale(.96) !important}
+.gift.bow-style-4 .lid-bow {transform:translate(-50%,-50%) rotate(12deg) scale(1.04) !important}
+.gift.bow-style-5 .lid-bow {transform:translate(-50%,-50%) rotate(-5deg) scale(1.1) !important}
+.gift.bow-style-6 .lid-bow {transform:translate(-50%,-50%) rotate(8deg) scale(.94) !important}
+.gift.bow-style-7 .lid-bow {transform:translate(-50%,-50%) rotate(-12deg) scale(1.06) !important}
+
+/* Mobile: decorazioni di parete raccolte ai margini, mai sui regali. */
+@media(max-width:760px) {
+  .wall-wreath {left:8%;top:6%;width:48px;height:48px;border-width:7px}
+  .wall-wreath b {font-size:12px;inset:15px 0 auto}
+  .wall-wreath i {left:15px;bottom:-10px;width:16px;height:13px}
+  .mistletoe-left {left:0 !important;top:30% !important;transform:rotate(-26deg) scale(.62) !important}
+  .mistletoe-right {right:-1% !important;top:34% !important;transform:rotate(22deg) scale(.62) !important}
+  .mistletoe-low {left:0 !important;bottom:10% !important;transform:rotate(17deg) scale(.58) !important}
+  .stocking {right:10%;top:24%;transform:scale(.7) rotate(7deg)}
+  .stocking-two {right:5%;top:25%;transform:scale(.62) rotate(-8deg)}
+  .garland-two {width:48% !important;right:0 !important}
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(.78) !important}
+}
+
+@media(max-width:760px) {
+  .mistletoe-left {left:0 !important;top:17% !important;transform:rotate(-26deg) scale(.52) !important}
+  .mistletoe-right {right:-2% !important;top:18% !important;transform:rotate(22deg) scale(.52) !important}
+  .mistletoe-low {right:1% !important;left:auto !important;bottom:8% !important;transform:rotate(17deg) scale(.52) !important}
+}
+
+
+/* =========================================================
+   GIFT COUTURE — confezioni massimaliste, pop e gioiello.
+   Colori saturi, pattern ricchi, bordi metallici e fiocchi oversize.
+   ========================================================= */
+.gift {
+  border:2px solid rgba(255,235,166,.9) !important;
+  border-radius:11px !important;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.28),transparent 25% 68%,rgba(0,0,0,.2)),
+    linear-gradient(145deg,var(--gift-a) 0%,color-mix(in srgb,var(--gift-a) 48%,#fff) 19%,var(--gift-a) 42%,var(--gift-b) 100%) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.48),
+    inset 0 -9px 14px rgba(0,0,0,.2),
+    0 10px 0 rgba(45,18,18,.24),
+    0 14px 24px rgba(0,0,0,.42),
+    0 0 0 1px rgba(255,220,133,.48) !important;
+  filter:saturate(1.28) contrast(1.06);
+  transform:translateZ(0);
+}
+.gift::after {
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid rgba(255,245,196,.46);
+  border-radius:7px;
+  pointer-events:none;
+  z-index:3;
+  box-shadow:inset 0 0 13px rgba(255,255,255,.12);
+}
+.gift .pattern {
+  opacity:.88 !important;
+  inset:0 !important;
+  border-radius:inherit;
+  mix-blend-mode:screen;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));
+}
+/* Motivi fitti e decorativi: damasco barocco, stelle, plaid, pois e botanica. */
+.gift.texture-damasco .pattern {
+  background-image:
+    radial-gradient(ellipse at 50% 50%,transparent 0 19%,rgba(255,244,190,.95) 20% 22%,transparent 24%),
+    radial-gradient(ellipse at 0 0,rgba(255,225,119,.95) 0 3px,transparent 4px),
+    radial-gradient(ellipse at 100% 100%,rgba(255,245,210,.85) 0 2px,transparent 3px),
+    repeating-conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.12) 0 12deg,transparent 12deg 45deg) !important;
+  background-size:34px 34px,17px 17px,17px 17px,26px 26px !important;
+}
+.gift.texture-stelle .pattern {
+  background-image:
+    radial-gradient( polygon, transparent 0 30%, #fff0a0 31% 36%, transparent 37%),
+    radial-gradient(circle,rgba(255,255,255,.98) 0 1.8px,transparent 2.8px),
+    radial-gradient(circle,rgba(255,224,91,.98) 0 3px,transparent 4px),
+    repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 8deg,transparent 8deg 45deg) !important;
+  background-size:25px 25px,17px 17px,39px 39px,48px 48px !important;
+}
+.gift.texture-righe .pattern {
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.82) 0 4px,transparent 4px 13px),
+    repeating-linear-gradient(-45deg,rgba(255,221,104,.58) 0 3px,transparent 3px 15px),
+    repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.16) 24px 26px) !important;
+  background-size:100% 100%,100% 100%,100% 100% !important;
+  opacity:.62 !important;
+}
+.gift.texture-pois .pattern {
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.98) 0 3px,rgba(255,218,101,.8) 3.5px 5px,transparent 5.5px),
+    radial-gradient(circle,rgba(255,255,255,.7) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle,rgba(255,225,121,.9) 0 2px,transparent 3px) !important;
+  background-size:23px 23px,11px 11px,37px 37px !important;
+}
+.gift.texture-rami .pattern {
+  background-image:
+    radial-gradient(ellipse at 50% 10%,#ffed9a 0 3px,transparent 4px),
+    radial-gradient(ellipse at 15% 50%,rgba(255,255,255,.85) 0 5px,transparent 6px),
+    radial-gradient(ellipse at 85% 50%,rgba(255,230,135,.95) 0 5px,transparent 6px),
+    repeating-linear-gradient(65deg,transparent 0 12px,rgba(255,255,255,.23) 13px 15px,transparent 16px 27px) !important;
+  background-size:34px 34px,30px 30px,30px 30px,100% 100% !important;
+}
+.gift.texture-losanghe .pattern {
+  background-image:
+    repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.82) 11px 13px,transparent 14px 23px),
+    repeating-linear-gradient(-45deg,transparent 0 10px,rgba(255,222,115,.9) 11px 13px,transparent 14px 23px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 2px,transparent 3px) !important;
+  background-size:100% 100%,100% 100%,19px 19px !important;
+}
+.gift.texture-neve .pattern {
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 0 5px,rgba(255,255,255,.9) 5.5px 7px,transparent 7.5px),
+    radial-gradient(circle,rgba(255,255,255,.98) 0 2px,transparent 3px),
+    radial-gradient(circle,rgba(255,223,116,.95) 0 2px,transparent 3px),
+    repeating-linear-gradient(60deg,transparent 0 18px,rgba(255,255,255,.15) 19px 21px) !important;
+  background-size:31px 31px,17px 17px,29px 29px,100% 100% !important;
+}
+.gift.texture-tartan .pattern {
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,255,255,.65) 11px 15px,transparent 16px 25px),
+    repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,222,103,.72) 11px 15px,transparent 16px 25px),
+    repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 2px,transparent 2px 8px) !important;
+  background-size:100% 100% !important;
+  opacity:.7 !important;
+}
+/* Nastri più larghi, luminosi, con bordi cuciti e riflessi da raso. */
+.gift .box-ribbon-v,.gift .box-ribbon-h,
+.gift .lid-ribbon-v,.gift .lid-ribbon-h {
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.42)) !important;
+  background:
+    linear-gradient(90deg,rgba(70,20,20,.32),var(--gift-ribbon) 14%,#fff5c8 34%,var(--gift-ribbon) 53%,color-mix(in srgb,var(--gift-ribbon) 68%,#8c341e) 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 2px rgba(0,0,0,.22),0 2px 5px rgba(0,0,0,.3) !important;
+}
+.gift .lid-ribbon-h {background:linear-gradient(180deg,rgba(70,20,20,.3),var(--gift-ribbon) 14%,#fff5c8 34%,var(--gift-ribbon) 53%,color-mix(in srgb,var(--gift-ribbon) 68%,#8c341e) 100%) !important}
+.gift .lid-bow {
+  width:76px !important;height:46px !important;
+  transform:translate(-50%,-50%) scale(1.15) !important;
+  filter:drop-shadow(0 6px 4px rgba(0,0,0,.52)) drop-shadow(0 0 7px rgba(255,225,132,.34)) !important;
+}
+.gift .lid-bow::before,.gift .lid-bow::after {
+  width:31px !important;height:23px !important;
+  border-width:6px !important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.72),inset 0 -3px 4px rgba(0,0,0,.22),0 2px 3px rgba(0,0,0,.3) !important;
+}
+.gift .lid-bow::before {transform:rotate(24deg) scale(1.12) !important}
+.gift .lid-bow::after {transform:scaleX(-1) rotate(24deg) scale(1.12) !important}
+.gift .number {
+  border:1px solid #fff0a6 !important;
+  border-radius:999px !important;
+  background:linear-gradient(145deg,#fff1ad,#d68c24 52%,#7d3b16) !important;
+  color:#54220f !important;
+  font-weight:900 !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.55) !important;
+  box-shadow:0 2px 7px rgba(0,0,0,.48),inset 0 1px 2px rgba(255,255,255,.75) !important;
+}
+.gift:hover,.gift:focus-visible {
+  filter:brightness(1.14) saturate(1.35) !important;
+  transform:translateY(-4px) scale(1.018);
+  box-shadow:0 0 0 3px #ffe58a,0 0 24px rgba(255,190,66,.62),0 18px 26px rgba(0,0,0,.48) !important;
+}
+@media(max-width:760px) {
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(.98) !important}
+}
+
+
+/* =========================================================
+   NATALE IMMERSIVO — decorazioni scenografiche ai bordi,
+   sempre dietro la zona dei regali.
+   ========================================================= */
+/* Gli elementi della stanza non devono mai coprire i pacchi. */
+.garland,.mistletoe,.wall-wreath,.stocking {z-index:1 !important;pointer-events:none}
+.room-content {position:relative !important;z-index:5 !important}
+.calendar-area,.gift-grid {position:relative;z-index:6}
+.gift {position:relative;z-index:7}
+.gift.opened {z-index:8}
+/* La corona viene spostata sulla parete laterale, fuori dalla griglia. */
+.wall-wreath {
+  left:auto !important;right:5% !important;top:17% !important;
+  width:104px !important;height:104px !important;
+  border-width:13px !important;
+  filter:drop-shadow(0 7px 8px rgba(0,0,0,.52)) drop-shadow(0 0 15px rgba(255,195,91,.2)) !important;
+}
+.mistletoe-left {left:1% !important;top:23% !important;transform:rotate(-30deg) scale(.82) !important}
+.mistletoe-right {right:2% !important;top:42% !important;transform:rotate(25deg) scale(.78) !important}
+.mistletoe-low {left:2% !important;right:auto !important;bottom:6% !important;transform:rotate(18deg) scale(.76) !important}
+.garland {height:92px !important;filter:drop-shadow(0 6px 5px rgba(0,0,0,.5)) !important}
+.garland-one {left:2% !important;width:56% !important;top:0 !important}
+.garland-two {right:2% !important;left:auto !important;width:53% !important;top:0 !important;transform:scaleY(1.12) rotate(-2deg)}
+/* Cornice di abete, bacche e luci che incornicia la scena senza invadere il calendario. */
+.scene::before,.scene::after {
+  content:"✦  ❄  ✧  ✦  ❄  ✧  ✦" !important;
+  position:absolute;top:115px;z-index:1;
+  color:#f4c76d;font-size:17px;letter-spacing:8px;
+  text-shadow:0 0 8px #ffcf69,0 0 18px rgba(255,168,61,.7);
+  opacity:.88;pointer-events:none;
+}
+.scene::before {left:12px !important}
+.scene::after {right:12px !important}
+.room-wall {
+  box-shadow:inset 0 0 0 2px rgba(255,213,132,.13),inset 0 0 90px rgba(255,130,38,.12) !important;
+}
+/* Fiocchi couture: anelli ampi, bombati, con pieghe e ombre più profonde. */
+.gift .lid-bow {
+  width:88px !important;height:54px !important;
+  border-radius:50% !important;
+  background:
+    radial-gradient(ellipse at 50% 49%,#fff9d8 0 7%,#ffe8a0 8% 12%,#bd812c 13% 18%,transparent 20%),
+    radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.55),transparent 58%) !important;
+  filter:drop-shadow(0 8px 5px rgba(0,0,0,.58)) drop-shadow(0 0 8px rgba(255,220,128,.42)) !important;
+  transform:translate(-50%,-50%) scale(1.22) !important;
+}
+.gift .lid-bow::before,.gift .lid-bow::after {
+  top:4px !important;width:38px !important;height:28px !important;
+  border-width:7px !important;border-style:solid !important;
+  border-radius:82% 18% 82% 18% !important;
+  background:
+    linear-gradient(145deg,#fffbe0 0%,var(--gift-ribbon) 24%,color-mix(in srgb,var(--gift-ribbon) 62%,#7a321d) 53%,#fff0b5 76%,var(--gift-ribbon) 100%) !important;
+  box-shadow:
+    inset 0 3px 4px rgba(255,255,255,.88),
+    inset 0 -5px 6px rgba(0,0,0,.27),
+    0 4px 5px rgba(0,0,0,.34) !important;
+}
+.gift .lid-bow::before {
+  left:5px !important;transform:rotate(28deg) scale(1.08) !important;
+  border-color:color-mix(in srgb,var(--gift-ribbon) 75%,#fff2bf) !important;
+}
+.gift .lid-bow::after {
+  right:5px !important;transform:scaleX(-1) rotate(28deg) scale(1.08) !important;
+  border-color:color-mix(in srgb,var(--gift-ribbon) 75%,#fff2bf) !important;
+}
+.gift .gift-lid {overflow:visible !important}
+@media(max-width:1050px) {
+  .wall-wreath {right:1% !important;top:14% !important;transform:scale(.72)}
+  .mistletoe-left {top:18% !important;transform:rotate(-30deg) scale(.62) !important}
+  .mistletoe-right {top:35% !important;transform:rotate(25deg) scale(.58) !important}
+  .mistletoe-low {bottom:4% !important;transform:rotate(18deg) scale(.58) !important}
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(1.02) !important}
+}
+@media(max-width:760px) {
+  .wall-wreath {right:1% !important;top:10% !important;transform:scale(.5) !important;transform-origin:top right}
+  .garland {height:55px !important}
+  .mistletoe-left {top:14% !important;transform:rotate(-30deg) scale(.42) !important}
+  .mistletoe-right {top:27% !important;transform:rotate(25deg) scale(.4) !important}
+  .mistletoe-low {bottom:2% !important;transform:rotate(18deg) scale(.4) !important}
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(.88) !important}
+  .scene::before,.scene::after {font-size:11px;letter-spacing:3px;top:92px}
+}
+
+
+/* =========================================================
+   CHALET DI NATALE — scena più ricca e fiocchi a farfalla.
+   ========================================================= */
+/* Pareti in legno più profonde, con cornici e riflessi da chalet. */
+.room-wall {
+  background:
+    radial-gradient(ellipse at 82% 72%,rgba(255,132,48,.25),transparent 30%),
+    radial-gradient(ellipse at 15% 68%,rgba(255,185,83,.17),transparent 27%),
+    repeating-linear-gradient(0deg,transparent 0 72px,rgba(24,11,7,.22) 73px 76px,rgba(255,210,145,.08) 77px 79px),
+    repeating-linear-gradient(90deg,transparent 0 145px,rgba(20,10,7,.18) 146px 149px,rgba(255,222,167,.07) 150px 152px),
+    linear-gradient(90deg,rgba(7,18,16,.35),transparent 20%,transparent 80%,rgba(7,18,16,.34)),
+    linear-gradient(180deg,#392c28 0%,#67422f 48%,#805039 100%) !important;
+}
+.scene {
+  background:
+    radial-gradient(ellipse at 78% 76%,rgba(255,113,35,.18),transparent 33%),
+    linear-gradient(180deg,#102a37 0%,#1d3938 43%,#65422f 100%) !important;
+}
+.scene::before {
+  content:"✦  ❄  ✧  ✦  ❄  ✧  ✦  ❄  ✧" !important;
+  top:15px !important;left:8% !important;right:8% !important;width:84%;
+  text-align:center;font-size:21px !important;letter-spacing:16px !important;
+  color:#ffe19a !important;text-shadow:0 0 7px #ffcf65,0 0 18px #ff9f3c,0 0 30px rgba(255,158,65,.8) !important;
+}
+.scene::after {
+  content:"❄  ✧  ❄  ✦  ❄" !important;
+  top:auto !important;bottom:125px !important;left:4% !important;right:4% !important;
+  text-align:center;color:#fff0c8 !important;opacity:.38 !important;
+  letter-spacing:28px !important;
+}
+/* Lucine da festa: due fili luminosi lungo la parete alta. */
+.garland {
+  height:105px !important;
+  border-top:0 !important;
+  border-radius:0 0 55% 55% !important;
+  background:
+    radial-gradient(ellipse at 10% 12%,#ffe8a0 0 2px,transparent 4px),
+    radial-gradient(ellipse at 24% 25%,#ffb94e 0 3px,transparent 5px),
+    radial-gradient(ellipse at 39% 37%,#fff0bd 0 2px,transparent 4px),
+    radial-gradient(ellipse at 56% 40%,#ffb94e 0 3px,transparent 5px),
+    radial-gradient(ellipse at 72% 31%,#fff0bd 0 2px,transparent 4px),
+    radial-gradient(ellipse at 89% 12%,#ffb94e 0 3px,transparent 5px) !important;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.55)) !important;
+}
+.garland::before,.garland::after {
+  width:11px !important;height:11px !important;
+  box-shadow:0 0 9px 4px rgba(255,207,105,.6),0 0 22px 8px rgba(255,164,64,.28) !important;
+}
+.garland i {
+  width:9px !important;height:14px !important;
+  box-shadow:0 0 12px 4px rgba(255,184,81,.5),0 0 20px rgba(255,90,54,.22) !important;
+}
+/* La corona laterale diventa più piena, con bacche e un fiocco rosso. */
+.wall-wreath {
+  width:126px !important;height:126px !important;border-width:17px !important;
+  border-style:ridge !important;border-color:#1b6039 #32804b #17482e #3b8a4d !important;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 42%,rgba(18,55,33,.98) 44% 57%,transparent 60%),
+    conic-gradient(from 15deg,#1d5837,#7aa84d,#1d603b,#a1b85a,#1b5635,#397c43,#1d5837) !important;
+  box-shadow:0 0 0 3px rgba(235,190,103,.6),0 9px 18px rgba(0,0,0,.55),0 0 22px rgba(255,183,75,.22) !important;
+}
+.wall-wreath b {
+  color:#ffe29a !important;text-shadow:0 0 9px #ffd36d,0 0 18px #ff9b45 !important;
+  font-size:27px !important;
+}
+.wall-wreath i {
+  width:30px !important;height:24px !important;
+  background:linear-gradient(145deg,#ff6b5b,#c51f36 48%,#74182c) !important;
+  filter:drop-shadow(0 4px 4px rgba(0,0,0,.5)) !important;
+}
+.wall-wreath::before,.wall-wreath::after {
+  width:13px !important;height:13px !important;
+  background:radial-gradient(circle at 30% 25%,#fff1d2 0 8%,#ff5b50 25%,#9c1428 80%) !important;
+  box-shadow:0 0 10px rgba(255,78,65,.7),0 2px 4px rgba(0,0,0,.4) !important;
+}
+/* Albero più scenografico: lucine e palline gioiello. */
+.tree-layer {filter:drop-shadow(0 7px 5px rgba(0,0,0,.35)) drop-shadow(0 0 8px rgba(52,157,92,.18)) !important}
+.layer-one {border-bottom-color:#367b4b !important}
+.layer-two {border-bottom-color:#286b42 !important}
+.layer-three {border-bottom-color:#174c35 !important}
+.ornament {
+  width:13px !important;height:13px !important;
+  background:radial-gradient(circle at 28% 22%,#fff8d7 0 8%,#ffdc69 22%,#d13a45 58%,#7d182c 100%) !important;
+  box-shadow:0 0 10px rgba(255,193,92,.65),0 2px 4px rgba(0,0,0,.4) !important;
+}
+.tree::before {
+  content:"";position:absolute;inset:18px 4px 24px;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(circle,#ffe69a 0 2px,transparent 3px) 0 0/24px 25px,
+    radial-gradient(circle,#fff4c4 0 1.5px,transparent 3px) 12px 12px/29px 31px;
+  filter:drop-shadow(0 0 5px #ffcf68);
+}
+/* Mensola e camino con oggetti da baita: lanterna, pigne e calze più ricche. */
+.shelf {
+  height:12px !important;background:linear-gradient(180deg,#c18b57,#71452f 55%,#3e2a22) !important;
+  box-shadow:0 5px 9px rgba(0,0,0,.45),inset 0 2px rgba(255,220,165,.38) !important;
+}
+.fireplace {
+  border:9px solid #9a6040 !important;
+  background:linear-gradient(90deg,#4d3028,#a66a45 45%,#563329) !important;
+  box-shadow:inset 0 0 0 2px rgba(255,211,149,.4),0 12px 22px rgba(0,0,0,.45),0 0 24px rgba(255,117,43,.2) !important;
+}
+.mantel {
+  height:17px !important;top:-17px !important;
+  background:linear-gradient(180deg,#d09a61,#8c5a3b 60%,#5a392b) !important;
+  box-shadow:0 5px 8px rgba(0,0,0,.45),inset 0 2px rgba(255,225,172,.55) !important;
+}
+.firebox {
+  background:radial-gradient(ellipse at 50% 100%,#fff0a0 0%,#ff9b36 25%,#c44724 49%,#241916 76%) !important;
+  box-shadow:inset 0 0 18px rgba(255,158,53,.65),0 0 24px rgba(255,110,37,.4) !important;
+}
+.stocking {
+  filter:drop-shadow(0 6px 5px rgba(0,0,0,.5)) !important;
+}
+.stocking::before {
+  box-shadow:0 0 12px rgba(255,202,112,.18),inset 0 2px rgba(255,255,255,.25) !important;
+}
+/* Tappeto più ricco e luminoso, come un tessuto natalizio. */
+.rug {
+  opacity:.88 !important;
+  background:
+    radial-gradient(ellipse,#a73545 0 42%,#e0b56d 43% 46%,#285d43 47% 52%,#c48c4e 53% 56%,#7a2939 57% 68%,transparent 69%) !important;
+  filter:drop-shadow(0 8px 7px rgba(0,0,0,.45)) !important;
+}
+/* Fiocco vero: due lobi pieni, arrotondati e gonfi, più code a punta.
+   Si elimina l'effetto ad anello/piattino causato dai bordi spessi. */
+.gift .lid-bow {
+  width:54px !important;height:42px !important;
+  border-radius:50% !important;
+  background:
+    linear-gradient(115deg,transparent 0 40%,var(--gift-ribbon) 41% 48%,#fff2bd 49% 53%,var(--gift-ribbon) 54% 60%,transparent 61%),
+    linear-gradient(65deg,transparent 0 39%,var(--gift-ribbon) 40% 47%,#fff2bd 48% 52%,var(--gift-ribbon) 53% 60%,transparent 61%),
+    radial-gradient(ellipse at 50% 50%,#fff5cf 0 13%,var(--gift-ribbon) 20% 35%,transparent 39%) !important;
+  filter:drop-shadow(0 8px 5px rgba(0,0,0,.58)) drop-shadow(0 0 8px rgba(255,223,140,.35)) !important;
+  transform:translate(-50%,-50%) scale(1.25) !important;
+}
+.gift .lid-bow::before,.gift .lid-bow::after {
+  top:1px !important;width:33px !important;height:29px !important;
+  border:1px solid color-mix(in srgb,var(--gift-ribbon) 55%,#fff1c1) !important;
+  border-radius:72% 48% 70% 45% !important;
+  background:
+    radial-gradient(ellipse at 28% 20%,rgba(255,255,255,.9),transparent 30%),
+    linear-gradient(145deg,#fff3bf 0%,var(--gift-ribbon) 24%,color-mix(in srgb,var(--gift-ribbon) 55%,#71331f) 62%,#fff0b5 82%,var(--gift-ribbon) 100%) !important;
+  box-shadow:
+    inset 0 3px 5px rgba(255,255,255,.78),
+    inset 0 -5px 6px rgba(0,0,0,.28),
+    0 5px 6px rgba(0,0,0,.42) !important;
+}
+.gift .lid-bow::before {left:-4px !important;transform:rotate(-28deg) skewY(-7deg) !important}
+.gift .lid-bow::after {right:-4px !important;transform:scaleX(-1) rotate(-28deg) skewY(-7deg) !important}
+@media(max-width:1050px) {
+  .wall-wreath {width:90px !important;height:90px !important}
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(1.03) !important}
+}
+@media(max-width:760px) {
+  .scene::before {top:8px !important;letter-spacing:5px !important;font-size:13px !important}
+  .scene::after {bottom:112px !important;letter-spacing:8px !important}
+  .wall-wreath {width:65px !important;height:65px !important;right:0 !important}
+  .gift .lid-bow {transform:translate(-50%,-50%) scale(.88) !important}
+}
